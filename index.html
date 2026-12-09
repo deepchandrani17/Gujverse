@@ -46,11 +46,12 @@
   position:relative; padding:84px 0 64px; text-align:center; max-width:780px; margin:0 auto;
 }
 .home-hero::before{
-  content:''; position:absolute; inset:-40px -120px auto; height:360px; z-index:-1; pointer-events:none;
+  content:''; position:absolute; top:-84px; left:50%; transform:translateX(-50%);
+  width:min(1200px, 100vw); height:480px; z-index:-1; pointer-events:none;
   background:
-    radial-gradient(ellipse 46% 60% at 25% 40%, rgba(56,189,248,.14), transparent 70%),
-    radial-gradient(ellipse 46% 60% at 75% 40%, rgba(245,196,81,.15), transparent 70%),
-    radial-gradient(ellipse 40% 50% at 50% 65%, rgba(16,185,129,.10), transparent 70%);
+    radial-gradient(closest-side at 30% 42%, rgba(56,189,248,.13), transparent 100%),
+    radial-gradient(closest-side at 70% 42%, rgba(245,196,81,.14), transparent 100%),
+    radial-gradient(closest-side at 50% 58%, rgba(16,185,129,.09), transparent 100%);
 }
 .home-eyebrow{
   display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:9999px;
