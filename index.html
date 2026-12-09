@@ -43,15 +43,28 @@
 <link rel="stylesheet" href="styles.css" />
 <style>
 .home-hero{
-  padding:84px 0 64px; text-align:center; max-width:780px; margin:0 auto;
+  position:relative; padding:84px 0 64px; text-align:center; max-width:780px; margin:0 auto;
+}
+.home-hero::before{
+  content:''; position:absolute; inset:-40px -120px auto; height:360px; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 60% at 25% 40%, rgba(56,189,248,.14), transparent 70%),
+    radial-gradient(ellipse 46% 60% at 75% 40%, rgba(245,196,81,.15), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 50% 65%, rgba(16,185,129,.10), transparent 70%);
 }
 .home-eyebrow{
-  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.14em;
-  color:var(--gold); margin-bottom:14px;
+  display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:9999px;
+  font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.14em;
+  color:var(--gold); background:rgba(245,196,81,.11); border:1px solid rgba(245,196,81,.32);
+  margin-bottom:18px;
 }
 .home-h1{
-  font-family:var(--serif); font-size:clamp(2.5rem, 6vw, 4.2rem); font-weight:700;
+  font-family:var(--serif); font-size:clamp(2.5rem, 6vw, 4.3rem); font-weight:700;
   letter-spacing:-.025em; line-height:1.06; margin-bottom:16px;
+}
+.home-h1 .h1-accent{
+  background:linear-gradient(120deg, #FDE68A 0%, #F5C451 45%, #38BDF8 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .home-sub{
   font-size:clamp(1.05rem, 2vw, 1.25rem); color:var(--meta); line-height:1.55;
@@ -60,36 +73,84 @@
 .home-ctas{ display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
 .cta-primary{
   padding:13px 26px; border-radius:980px; font-size:14px; font-weight:700;
-  background:var(--gold); color:#0B0D12; transition:transform .2s var(--ease);
+  background:linear-gradient(135deg, #F5C451, #F59E0B); color:#0B0D12;
+  box-shadow:0 8px 26px rgba(245,196,81,.24);
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);
 }
-.cta-primary:hover{ transform:translateY(-1px); }
+.cta-primary:hover{ transform:translateY(-1px); box-shadow:0 12px 30px rgba(245,196,81,.34); }
 .cta-link{
   padding:13px 22px; border-radius:980px; font-size:14px; font-weight:600;
-  border:1px solid var(--border); color:var(--text); transition:border-color .2s;
+  border:1px solid rgba(56,189,248,.35); background:rgba(56,189,248,.08); color:var(--text);
+  transition:border-color .2s, background .2s;
 }
-.cta-link:hover{ border-color:var(--gold); }
+.cta-link:hover{ border-color:#38BDF8; background:rgba(56,189,248,.16); }
 
-/* Apple-style 2x2 Bento Grid */
+/* Apple-style 2x2 Color-Coded Bento Grid */
 .bento-grid{
   display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:64px;
 }
 @media(min-width:768px){ .bento-grid{ grid-template-columns:repeat(2, 1fr); gap:20px; } }
 .bento-card{
-  background:var(--card); border:1px solid var(--border); border-radius:24px;
+  --c-accent:#F5C451; --c-glow:rgba(245,196,81,.14); --c-border:rgba(245,196,81,.36); --c-pill:rgba(245,196,81,.13);
+  position:relative; overflow:hidden;
+  background:radial-gradient(circle at 95% 8%, var(--c-glow), transparent 52%), var(--card);
+  border:1px solid var(--c-border); border-radius:24px;
   padding:32px; display:flex; flex-direction:column; justify-content:space-between; gap:24px;
-  min-height:230px; transition:transform .25s var(--ease), border-color .25s;
+  min-height:236px; transition:transform .25s var(--ease), border-color .25s, box-shadow .25s;
 }
-.bento-card:hover{ transform:translateY(-3px); border-color:var(--gold-border); }
-.bento-k{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--gold); }
-.bento-t{ font-family:var(--serif); font-size:1.65rem; font-weight:700; margin:8px 0; line-height:1.15; }
-.bento-d{ font-size:14px; color:var(--meta); line-height:1.55; }
-.bento-go{ font-size:13.5px; font-weight:700; color:var(--gold); display:inline-flex; align-items:center; gap:6px; }
+.bento-card::before{
+  content:''; position:absolute; top:0; left:28px; right:28px; height:2px; border-radius:2px;
+  background:linear-gradient(90deg, var(--c-accent), transparent 85%); opacity:.85;
+}
+.bento-card:hover{
+  transform:translateY(-3px); border-color:var(--c-accent);
+  box-shadow:0 16px 36px rgba(0,0,0,.32), 0 0 0 1px var(--c-glow);
+}
+.bento-ss{ --c-accent:#F5C451; --c-glow:rgba(245,196,81,.15); --c-border:rgba(245,196,81,.34); --c-pill:rgba(245,196,81,.14); }
+.bento-sci{ --c-accent:#22D3EE; --c-glow:rgba(34,211,238,.14); --c-border:rgba(34,211,238,.34); --c-pill:rgba(34,211,238,.13); }
+.bento-math{ --c-accent:#818CF8; --c-glow:rgba(129,140,248,.15); --c-border:rgba(129,140,248,.34); --c-pill:rgba(129,140,248,.14); }
+.bento-heritage{ --c-accent:#34D399; --c-glow:rgba(52,211,153,.14); --c-border:rgba(52,211,153,.36); --c-pill:rgba(52,211,153,.13); }
 
-/* Minimal Educator Strip */
+.bento-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.bento-k{
+  display:inline-flex; align-items:center; padding:4px 10px; border-radius:9999px;
+  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--c-accent); background:var(--c-pill); border:1px solid var(--c-border);
+}
+.bento-dot{
+  width:10px; height:10px; border-radius:50%; background:var(--c-accent);
+  box-shadow:0 0 12px var(--c-accent); flex-shrink:0;
+}
+.bento-t{ font-family:var(--serif); font-size:1.65rem; font-weight:700; margin:14px 0 8px; line-height:1.15; }
+.bento-d{ font-size:14px; color:var(--meta); line-height:1.55; }
+.bento-go{ font-size:13.5px; font-weight:700; color:var(--c-accent); display:inline-flex; align-items:center; gap:6px; }
+
+/* Educator Strip */
 .educator-strip{
-  background:var(--card); border:1px solid var(--border); border-radius:24px;
+  background:radial-gradient(circle at 50% 0%, rgba(245,196,81,.10), transparent 65%), var(--card);
+  border:1px solid var(--border); border-radius:24px;
   padding:32px; text-align:center; margin-bottom:56px;
 }
+.social-yt:hover{ border-color:#EF4444; color:#FCA5A5; }
+.social-ig:hover{ border-color:#EC4899; color:#F9A8D4; }
+.social-tg:hover{ border-color:#38BDF8; color:#7DD3FC; }
+
+/* Light Mode Adaptations */
+body.paper-mode .home-hero::before{ opacity:.55; }
+body.paper-mode .home-h1 .h1-accent{
+  background:linear-gradient(120deg, #B45309 0%, #D97706 48%, #0284C7 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+body.paper-mode .cta-primary{ color:#FFFFFF; }
+body.paper-mode .cta-link{ background:rgba(2,132,199,.07); border-color:rgba(2,132,199,.32); color:#0F172A; }
+body.paper-mode .bento-ss{ --c-accent:#B45309; --c-glow:rgba(245,158,11,.12); --c-border:rgba(180,83,9,.28); --c-pill:rgba(245,158,11,.14); }
+body.paper-mode .bento-sci{ --c-accent:#0284C7; --c-glow:rgba(14,165,233,.11); --c-border:rgba(2,132,199,.28); --c-pill:rgba(14,165,233,.13); }
+body.paper-mode .bento-math{ --c-accent:#4F46E5; --c-glow:rgba(99,102,241,.11); --c-border:rgba(79,70,229,.28); --c-pill:rgba(99,102,241,.13); }
+body.paper-mode .bento-heritage{ --c-accent:#059669; --c-glow:rgba(16,185,129,.11); --c-border:rgba(5,150,105,.28); --c-pill:rgba(16,185,129,.13); }
+body.paper-mode .bento-card:hover{ box-shadow:0 14px 28px rgba(15,23,42,.08); }
+body.paper-mode .social-yt:hover{ color:#DC2626; }
+body.paper-mode .social-ig:hover{ color:#DB2777; }
+body.paper-mode .social-tg:hover{ color:#0284C7; }
 </style>
 </head>
 <body>
@@ -121,7 +182,7 @@
 <main class="container">
   <section class="home-hero">
     <div class="home-eyebrow">GSEB Class 10 · 2026</div>
-    <h1 class="home-h1">Board prep, refined.</h1>
+    <h1 class="home-h1">Board prep, <span class="h1-accent">refined.</span></h1>
     <p class="home-sub">
       80-mark blueprints, repeated PYQs, and interactive cultural heritage—built for focus on any phone.
     </p>
@@ -132,36 +193,48 @@
   </section>
 
   <section class="bento-grid" aria-label="GujVerse Modules">
-    <article class="bento-card">
+    <article class="bento-card bento-ss">
       <div>
-        <span class="bento-k">Code 10 · 23 Chapters</span>
+        <div class="bento-top">
+          <span class="bento-k">Code 10 · 23 Chapters</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
         <h2 class="bento-t">Social Science</h2>
         <p class="bento-d">Official theme totals, zero-option chapters (19–23), and the 4-mark Q54 India Map checklist.</p>
       </div>
       <a href="blueprint.html?subj=ss-10" class="bento-go">Open Blueprint &rarr;</a>
     </article>
 
-    <article class="bento-card">
+    <article class="bento-card bento-sci">
       <div>
-        <span class="bento-k">Code 11 · 13 Chapters</span>
+        <div class="bento-top">
+          <span class="bento-k">Code 11 · 13 Chapters</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
         <h2 class="bento-t">Science &amp; Technology</h2>
         <p class="bento-d">Exact marks with/without options, 20/20 Section-D diagram lock, and deleted-topic alerts.</p>
       </div>
       <a href="blueprint.html?subj=sci-11" class="bento-go">Open Blueprint &rarr;</a>
     </article>
 
-    <article class="bento-card">
+    <article class="bento-card bento-math">
       <div>
-        <span class="bento-k">Codes 018 &amp; 012 · 14 Chapters</span>
+        <div class="bento-top">
+          <span class="bento-k">Codes 018 &amp; 012 · 14 Chapters</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
         <h2 class="bento-t">Maths Basic &amp; Standard</h2>
         <p class="bento-d">Side-by-side weightage, Statistics &amp; Probability anchors, and Theorem 6.1 / 10.2 checklist.</p>
       </div>
       <a href="blueprint.html?subj=math-basic-018" class="bento-go">Open Blueprint &rarr;</a>
     </article>
 
-    <article class="bento-card" style="border-color:var(--gold-border);">
+    <article class="bento-card bento-heritage">
       <div>
-        <span class="bento-k">Interactive Module · Ch 6</span>
+        <div class="bento-top">
+          <span class="bento-k">Interactive Module · Ch 6</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
         <h2 class="bento-t">Indian Cultural Heritage</h2>
         <p class="bento-d">7 animated SVG monument engravings, swipe flashcards, and a 4-state CBT practice quiz.</p>
       </div>
@@ -174,9 +247,9 @@
     <h2 class="font-display" style="font-size:1.6rem;margin-bottom:8px;">Visual-first learning for Gujarat Board.</h2>
     <p style="font-size:14px;color:var(--meta);max-width:540px;margin:0 auto 18px;">Zero-login, offline-ready, and distraction-free.</p>
     <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-      <a href="https://youtube.com/@DeepChandrani" target="_blank" rel="noopener noreferrer" class="pill-btn">YouTube</a>
-      <a href="https://instagram.com/deepchandrani" target="_blank" rel="noopener noreferrer" class="pill-btn">Instagram</a>
-      <a href="https://t.me/gujverse" target="_blank" rel="noopener noreferrer" class="pill-btn">Telegram</a>
+      <a href="https://youtube.com/@DeepChandrani" target="_blank" rel="noopener noreferrer" class="pill-btn social-yt">YouTube</a>
+      <a href="https://instagram.com/deepchandrani" target="_blank" rel="noopener noreferrer" class="pill-btn social-ig">Instagram</a>
+      <a href="https://t.me/gujverse" target="_blank" rel="noopener noreferrer" class="pill-btn social-tg">Telegram</a>
     </div>
   </section>
 </main>
