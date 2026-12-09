@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Science &amp; Tech Chapter Deck — GujVerse</title>
+<meta name="theme-color" content="#060B12">
+<link rel="preload" href="deck.css" as="style">
+<link rel="preload" href="data/sci-chapters.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="deck.css" />
+</head>
+<body data-branch="Chemistry">
+<div class="app">
+  <div class="topbar-mini">
+    <a href="index.html" class="brand-link" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#F8FAFC;font-weight:700;font-size:15px;">
+      <span style="display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--acc-2);color:var(--acc-1);font-family:Georgia,serif;font-size:12px;">DC</span>
+      <span>GujVerse</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <a href="blueprint.html?subj=ss-10" class="pill-btn">Social Science</a>
+      <a href="blueprint.html?subj=sci-11" class="pill-btn">Science</a>
+      <a href="blueprint.html?subj=math-basic-018" class="pill-btn">Maths</a>
+      <button id="lightToggleBtn" class="pill-btn">Light Mode</button>
+      <a href="index.html" class="pill-btn">Home</a>
+    </div>
+  </div>
+
+  <header class="hdr">
+    <div class="brand-row">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="blueprint.html?subj=sci-11" class="pill-btn">&larr; Blueprints</a>
+        <select id="chSelect" class="ch-select" aria-label="Select Science Chapter"></select>
+      </div>
+      <button id="openQuizBtn" class="pill-btn primary">Chapter Quiz</button>
+    </div>
+    <nav class="slide-pills" id="slidePills"></nav>
+  </header>
+
+  <main class="stage">
+    <div class="media">
+      <div class="media-svg-wrap" id="topicSvgMount"></div>
+      <span class="giant-num" id="chNumBig">01</span>
+      <div class="corner tl"><svg viewBox="0 0 34 34" fill="none"><path d="M1 33V9C1 4.6 4.6 1 9 1h24" stroke="var(--acc-2)" stroke-width="1.4"/></svg></div>
+      <div class="corner br"><svg viewBox="0 0 34 34" fill="none"><path d="M1 33V9C1 4.6 4.6 1 9 1h24" stroke="var(--acc-2)" stroke-width="1.4"/></svg></div>
+      <div class="cap" id="mediaCap">Science · Ch 1</div>
+    </div>
+
+    <article class="panel">
+      <div class="chapter-label" id="slideLabel">Chemistry · Ch 1</div>
+      <h2 class="title"><span class="acc-text" id="slideTitle">Loading...</span></h2>
+      <svg style="margin-top:12px;display:block;" width="188" height="14" viewBox="0 0 188 14" fill="none"><line x1="0" y1="7" x2="70" y2="7" stroke="var(--acc-2)" stroke-opacity=".5" stroke-width="1"/><path d="M94 1.5 L99.5 7 L94 12.5 L88.5 7 Z" stroke="var(--acc-2)" stroke-width="1"/><circle cx="94" cy="7" r="1.5" fill="var(--acc-1)"/><line x1="118" y1="7" x2="188" y2="7" stroke="var(--acc-2)" stroke-opacity=".5" stroke-width="1"/></svg>
+      <div class="chips" id="slideChips"></div>
+      <div class="passage" id="slideText"></div>
+      <div class="panel-foot"><span class="k" id="footBranch">Chemistry</span><span class="v" id="footCount">01 — 07</span></div>
+    </article>
+  </main>
+
+  <footer class="ftr">
+    <div style="display:flex;gap:8px;">
+      <button id="prevBtn" class="ctrl-btn" aria-label="Previous">&larr;</button>
+      <button id="nextBtn" class="ctrl-btn" aria-label="Next">&rarr;</button>
+    </div>
+    <div style="font-family:var(--serif);font-size:20px;"><span class="acc-text" id="cntCur">01</span> <span style="opacity:.35">/</span> <span id="cntTot" style="opacity:.55;font-size:14px;">07</span></div>
+    <div class="seg-track" id="segTrack"></div>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="quizModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <span class="acc-text" style="font-family:var(--serif);font-size:1.3rem;font-weight:700;" id="qHead">Chapter Quiz</span>
+      <button id="closeQuizBtn" class="pill-btn">Close</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<script src="deck.js"></script>
+<script>
+initGujVerseDeck({
+  dataUrl: 'data/sci-chapters.json',
+  optionLabel: c => `Ch ${c.ch}: ${c.title} (${c.branch})`,
+  captionText: c => `${c.branch} · Ch ${c.ch} · ${c.marks}`,
+  slideLabel: (c, s) => `${c.branch} · Chapter ${c.ch} · ${s.label}`,
+  onChapter: c => {
+    document.body.setAttribute('data-branch', c.branch);
+    document.title = `Ch ${c.ch}: ${c.title} — GujVerse Science`;
+    document.getElementById('footBranch').textContent = `${c.branch} · Science (11)`;
+  },
+  getSVG: (c, idx) => {
+    const p = c.branch === 'Biology'
+      ? { bg1:'#062018', bg2:'#040c0a', c1:'#a7f3d0', c2:'#34d399', sil:'#0c3326' }
+      : c.branch === 'Physics'
+      ? { bg1:'#150d2c', bg2:'#05040d', c1:'#ddd6fe', c2:'#a78bfa', sil:'#211442' }
+      : { bg1:'#061e29', bg2:'#04080f', c1:'#a5f3fc', c2:'#22d3ee', sil:'#0c2e3d' };
+    const defs = `<defs><linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${p.bg1}"/><stop offset="100%" stop-color="${p.bg2}"/></linearGradient><radialGradient id="sHalo" cx="50%" cy="42%" r="48%"><stop offset="0%" stop-color="${p.c1}" stop-opacity=".32"/><stop offset="50%" stop-color="${p.c2}" stop-opacity=".1"/><stop offset="100%" stop-color="${p.c2}" stop-opacity="0"/></radialGradient><pattern id="sGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="${p.c2}" stroke-opacity=".07"/></pattern></defs><rect width="1200" height="880" fill="url(#sSky)"/><rect width="1200" height="880" fill="url(#sGrid)"/><circle cx="600" cy="370" r="290" fill="url(#sHalo)"/>`;
+    const MOTIFS = [
+      `<circle cx="440" cy="400" r="95" fill="${p.sil}" stroke="${p.c2}" stroke-width="4"/><circle cx="760" cy="400" r="95" fill="${p.sil}" stroke="${p.c1}" stroke-width="4"/><line x1="535" y1="400" x2="665" y2="400" stroke="${p.c1}" stroke-width="5"/>`,
+      `<path d="M250 480 Q600 240 950 480" fill="none" stroke="${p.c1}" stroke-width="4" stroke-dasharray="10 8"/><path d="M250 480 Q600 720 950 480" fill="none" stroke="${p.c2}" stroke-width="4"/><circle cx="250" cy="480" r="26" fill="${p.c1}"/><circle cx="950" cy="480" r="26" fill="${p.c2}"/>`,
+      `<polygon points="600,170 810,330 730,620 470,620 390,330" fill="${p.sil}" stroke="${p.c1}" stroke-width="3.5"/><circle cx="600" cy="420" r="80" fill="none" stroke="${p.c2}" stroke-dasharray="8 6" stroke-width="3"/>`,
+      `<rect x="260" y="250" width="680" height="360" rx="20" fill="${p.sil}" stroke="${p.c2}" stroke-width="3.5"/><path d="M340 440 Q470 280 600 440 T860 440" fill="none" stroke="${p.c1}" stroke-width="4"/>`,
+      `<path d="M600 650 C340 490 290 270 460 220 C540 200 600 280 600 280 C600 280 660 200 740 220 C910 270 860 490 600 650 Z" fill="${p.sil}" stroke="${p.c1}" stroke-width="4"/>`,
+      `<path d="M220 620 L460 360 L660 480 L950 220" fill="none" stroke="${p.c1}" stroke-width="5"/><circle cx="950" cy="220" r="18" fill="${p.c2}"/>`,
+      `<circle cx="600" cy="430" r="190" fill="${p.sil}" stroke="${p.c1}" stroke-width="3.5"/><path d="M480 435 L565 520 L740 330" fill="none" stroke="${p.c2}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+    ];
+    return `<svg viewBox="0 0 1200 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs}${MOTIFS[(Number(c.ch) + idx) % MOTIFS.length]}</svg>`;
+  }
+});
+</script>
+</body>
+</html>
