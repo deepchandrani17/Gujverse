@@ -120,8 +120,18 @@ body.paper-mode{
 }
 .bento-ss{ --c-accent:#F5C451; --c-glow:rgba(245,196,81,.15); --c-border:rgba(245,196,81,.34); --c-pill:rgba(245,196,81,.14); }
 .bento-sci{ --c-accent:#22D3EE; --c-glow:rgba(34,211,238,.14); --c-border:rgba(34,211,238,.34); --c-pill:rgba(34,211,238,.13); }
+.bento-eng{ --c-accent:#34D399; --c-glow:rgba(52,211,153,.14); --c-border:rgba(52,211,153,.36); --c-pill:rgba(52,211,153,.13); }
 .bento-math{ --c-accent:#818CF8; --c-glow:rgba(129,140,248,.15); --c-border:rgba(129,140,248,.34); --c-pill:rgba(129,140,248,.14); }
-.bento-heritage{ --c-accent:#34D399; --c-glow:rgba(52,211,153,.14); --c-border:rgba(52,211,153,.36); --c-pill:rgba(52,211,153,.13); }
+.board-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.board-title{ font-family:var(--serif); font-size:clamp(1.4rem, 2.8vw, 1.9rem); font-weight:700; }
+.board-pill{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:9999px;
+  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--gold); background:rgba(245,196,81,.12); border:1px solid rgba(245,196,81,.32);
+}
 
 .bento-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .bento-k{
@@ -157,7 +167,7 @@ body.paper-mode .cta-link{ background:rgba(2,132,199,.07); border-color:rgba(2,1
 body.paper-mode .bento-ss{ --c-accent:#B45309; --c-glow:rgba(245,158,11,.12); --c-border:rgba(180,83,9,.28); --c-pill:rgba(245,158,11,.14); }
 body.paper-mode .bento-sci{ --c-accent:#0284C7; --c-glow:rgba(14,165,233,.11); --c-border:rgba(2,132,199,.28); --c-pill:rgba(14,165,233,.13); }
 body.paper-mode .bento-math{ --c-accent:#4F46E5; --c-glow:rgba(99,102,241,.11); --c-border:rgba(79,70,229,.28); --c-pill:rgba(99,102,241,.13); }
-body.paper-mode .bento-heritage{ --c-accent:#059669; --c-glow:rgba(16,185,129,.11); --c-border:rgba(5,150,105,.28); --c-pill:rgba(16,185,129,.13); }
+body.paper-mode .bento-eng{ --c-accent:#059669; --c-glow:rgba(16,185,129,.11); --c-border:rgba(5,150,105,.28); --c-pill:rgba(16,185,129,.13); }
 body.paper-mode .bento-card:hover{ box-shadow:0 14px 28px rgba(15,23,42,.08); }
 body.paper-mode .social-yt:hover{ color:#DC2626; }
 body.paper-mode .social-ig:hover{ color:#DB2777; }
@@ -181,9 +191,10 @@ body.paper-mode .social-tg:hover{ color:#0284C7; }
     </a>
 
     <div class="topbar-controls">
-      <a href="blueprint.html?subj=ss-10" class="pill-btn">Social Science</a>
-      <a href="blueprint.html?subj=sci-11" class="pill-btn">Science</a>
-      <a href="blueprint.html?subj=math-basic-018" class="pill-btn">Maths</a>
+      <a href="blueprint.html?board=gseb&subj=sci-11" class="pill-btn">Science</a>
+      <a href="blueprint.html?board=gseb&subj=ss-10" class="pill-btn">Social Science</a>
+      <a href="blueprint.html?board=gseb&subj=eng-006" class="pill-btn">English</a>
+      <a href="blueprint.html?board=gseb&subj=math-basic-018" class="pill-btn">Maths</a>
       <button id="paperToggleBtn" class="pill-btn" aria-label="Toggle Light Mode">Light Mode</button>
       <button id="profileBtn" class="pill-btn" title="Switch student profile">Student 1</button>
     </div>
@@ -192,64 +203,127 @@ body.paper-mode .social-tg:hover{ color:#0284C7; }
 
 <main class="container">
   <section class="home-hero">
-    <div class="home-eyebrow">GSEB Class 10 · 2026</div>
+    <div class="home-eyebrow">GSEB &amp; CBSE Class 10 · 2026</div>
     <h1 class="home-h1">Board prep, <span class="h1-accent">refined.</span></h1>
     <p class="home-sub">
-      80-mark blueprints, repeated PYQs, and interactive cultural heritage—built for focus on any phone.
+      80-mark blueprints, repeated PYQs, and interactive visual modules for GSEB &amp; CBSE Class 10—built for focus on any phone.
     </p>
     <div class="home-ctas">
-      <a href="blueprint.html" class="cta-primary">Explore 2026 Blueprints &rarr;</a>
+      <a href="blueprint.html?board=gseb&subj=ss-10" class="cta-primary">Explore 2026 Blueprints &rarr;</a>
       <a href="heritage.html" class="cta-link">Launch Heritage Deck</a>
     </div>
   </section>
 
-  <section class="bento-grid" aria-label="GujVerse Modules">
-    <article class="bento-card bento-ss">
-      <div>
-        <div class="bento-top">
-          <span class="bento-k">Code 10 · 23 Chapters</span>
-          <span class="bento-dot" aria-hidden="true"></span>
-        </div>
-        <h2 class="bento-t">Social Science</h2>
-        <p class="bento-d">Official theme totals, zero-option chapters (19–23), and the 4-mark Q54 India Map checklist.</p>
-      </div>
-      <a href="blueprint.html?subj=ss-10" class="bento-go">Open Blueprint &rarr;</a>
-    </article>
-
+  <!-- GSEB Class 10 -->
+  <div class="board-head">
+    <h2 class="board-title">GSEB Class 10</h2>
+    <span class="board-pill">Gujarat Board · 80 Marks</span>
+  </div>
+  <section class="bento-grid" aria-label="GSEB Class 10 Subjects">
     <article class="bento-card bento-sci">
       <div>
         <div class="bento-top">
-          <span class="bento-k">Code 11 · 13 Chapters</span>
+          <span class="bento-k">GSEB · Code 11 · 13 Chapters</span>
           <span class="bento-dot" aria-hidden="true"></span>
         </div>
-        <h2 class="bento-t">Science &amp; Technology</h2>
+        <h3 class="bento-t">Science &amp; Technology</h3>
         <p class="bento-d">Exact marks with/without options, 20/20 Section-D diagram lock, and deleted-topic alerts.</p>
       </div>
-      <a href="blueprint.html?subj=sci-11" class="bento-go">Open Blueprint &rarr;</a>
+      <a href="blueprint.html?board=gseb&subj=sci-11" class="bento-go">Open Blueprint &rarr;</a>
+    </article>
+
+    <article class="bento-card bento-ss">
+      <div>
+        <div class="bento-top">
+          <span class="bento-k">GSEB · Code 10 · 23 Chapters</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
+        <h3 class="bento-t">Social Science</h3>
+        <p class="bento-d">Official theme totals, zero-option chapters (19–23), Q54 India Map, and Ch 6 Heritage Deck.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <a href="blueprint.html?board=gseb&subj=ss-10" class="bento-go">Open Blueprint &rarr;</a>
+        <a href="heritage.html" class="pill-btn" style="font-size:11.5px;padding:5px 11px;">Ch 6 Heritage Deck &rarr;</a>
+      </div>
+    </article>
+
+    <article class="bento-card bento-eng">
+      <div>
+        <div class="bento-top">
+          <span class="bento-k">GSEB · Code 006 · Sections A–E</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
+        <h3 class="bento-t">English</h3>
+        <p class="bento-d">First Flight &amp; Footprints extracts, 20-mark Grammar &amp; Editing, and Email/Essay formats.</p>
+      </div>
+      <a href="blueprint.html?board=gseb&subj=eng-006" class="bento-go">Open Blueprint &rarr;</a>
     </article>
 
     <article class="bento-card bento-math">
       <div>
         <div class="bento-top">
-          <span class="bento-k">Codes 018 &amp; 012 · 14 Chapters</span>
+          <span class="bento-k">GSEB · Codes 018 &amp; 012 · 14 Chapters</span>
           <span class="bento-dot" aria-hidden="true"></span>
         </div>
-        <h2 class="bento-t">Maths Basic &amp; Standard</h2>
+        <h3 class="bento-t">Maths Basic &amp; Standard</h3>
         <p class="bento-d">Side-by-side weightage, Statistics &amp; Probability anchors, and Theorem 6.1 / 10.2 checklist.</p>
       </div>
-      <a href="blueprint.html?subj=math-basic-018" class="bento-go">Open Blueprint &rarr;</a>
+      <a href="blueprint.html?board=gseb&subj=math-basic-018" class="bento-go">Open Blueprint &rarr;</a>
     </article>
+  </section>
 
-    <article class="bento-card bento-heritage">
+  <!-- CBSE Class 10 -->
+  <div class="board-head">
+    <h2 class="board-title">CBSE Class 10</h2>
+    <span class="board-pill" style="color:#38BDF8;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.34);">NCERT / Central Board · 80 Marks</span>
+  </div>
+  <section class="bento-grid" aria-label="CBSE Class 10 Subjects">
+    <article class="bento-card bento-sci">
       <div>
         <div class="bento-top">
-          <span class="bento-k">Interactive Module · Ch 6</span>
+          <span class="bento-k">CBSE · Code 086 · 13 Chapters</span>
           <span class="bento-dot" aria-hidden="true"></span>
         </div>
-        <h2 class="bento-t">Indian Cultural Heritage</h2>
-        <p class="bento-d">7 animated SVG monument engravings, swipe flashcards, and a 4-state CBT practice quiz.</p>
+        <h3 class="bento-t">Science</h3>
+        <p class="bento-d">Unit I–V marks split (25+25+12+13+5), competency case studies, and ray-diagram PYQs.</p>
       </div>
-      <a href="heritage.html" class="bento-go">Launch Exhibition &rarr;</a>
+      <a href="blueprint.html?board=cbse&subj=cbse-sci-086" class="bento-go">Open Blueprint &rarr;</a>
+    </article>
+
+    <article class="bento-card bento-ss">
+      <div>
+        <div class="bento-top">
+          <span class="bento-k">CBSE · Code 087 · 4 Books</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
+        <h3 class="bento-t">Social Science</h3>
+        <p class="bento-d">Equal 20-mark split across History, Geography, Civics &amp; Economics plus 5-mark India Map.</p>
+      </div>
+      <a href="blueprint.html?board=cbse&subj=cbse-ss-087" class="bento-go">Open Blueprint &rarr;</a>
+    </article>
+
+    <article class="bento-card bento-eng">
+      <div>
+        <div class="bento-top">
+          <span class="bento-k">CBSE · Code 184 · Lang &amp; Lit</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
+        <h3 class="bento-t">English</h3>
+        <p class="bento-d">20M Reading, 20M Grammar &amp; Analytical Paragraph, and 40M First Flight &amp; Footprints.</p>
+      </div>
+      <a href="blueprint.html?board=cbse&subj=cbse-eng-184" class="bento-go">Open Blueprint &rarr;</a>
+    </article>
+
+    <article class="bento-card bento-math">
+      <div>
+        <div class="bento-top">
+          <span class="bento-k">CBSE · Codes 041 &amp; 241 · 14 Chapters</span>
+          <span class="bento-dot" aria-hidden="true"></span>
+        </div>
+        <h3 class="bento-t">Maths Standard &amp; Basic</h3>
+        <p class="bento-d">Algebra (20M), Geometry (15M), Trigonometry (12M), and BPT / Irrationality proofs.</p>
+      </div>
+      <a href="blueprint.html?board=cbse&subj=cbse-math-041" class="bento-go">Open Blueprint &rarr;</a>
     </article>
   </section>
 

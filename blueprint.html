@@ -60,9 +60,10 @@
     </a>
 
     <div class="topbar-controls">
-      <a href="blueprint.html?subj=ss-10" class="pill-btn">Social Science</a>
-      <a href="blueprint.html?subj=sci-11" class="pill-btn">Science</a>
-      <a href="blueprint.html?subj=math-basic-018" class="pill-btn">Maths</a>
+      <a href="blueprint.html?board=gseb&subj=ss-10" class="pill-btn">Social Science</a>
+      <a href="blueprint.html?board=gseb&subj=sci-11" class="pill-btn">Science</a>
+      <a href="blueprint.html?board=gseb&subj=eng-006" class="pill-btn">English</a>
+      <a href="blueprint.html?board=gseb&subj=math-basic-018" class="pill-btn">Maths</a>
       <button id="paperToggleBtn" class="pill-btn" aria-label="Toggle Light Mode">Light Mode</button>
       <button id="langToggleBtn" class="pill-btn" aria-label="Toggle English or Gujarati">EN / ગુજ</button>
       <button id="profileBtn" class="pill-btn" title="Switch student profile on shared phone">Student 1</button>
@@ -185,8 +186,10 @@
 <script>
 (function(){
   let DATA = null;
-  const urlSubj = new URLSearchParams(window.location.search).get('subj');
+  const params = new URLSearchParams(window.location.search);
+  const urlSubj = params.get('subj');
   let activeSubjId = urlSubj || 'ss-10';
+  let activeBoard = params.get('board') || (activeSubjId.startsWith('cbse-') ? 'cbse' : 'gseb');
   let activeFilter = 'All';
   let lang = 'en';
   let profile = localStorage.getItem('gujverse_profile') || 'Student 1';
@@ -234,11 +237,30 @@
     return 'b-gold';
   }
 
-  window.__selectSubj = function(id){ activeSubjId = id; renderTabs(); renderSubject(); document.getElementById("subjectHeading").scrollIntoView({behavior:"smooth",block:"start"}); };
+  window.__selectSubj = function(id){
+    activeSubjId = id;
+    activeBoard = id.startsWith('cbse-') ? 'cbse' : 'gseb';
+    renderTabs(); renderSubject();
+    document.getElementById("subjectHeading").scrollIntoView({behavior:"smooth",block:"start"});
+  };
   function renderTabs() {
     const wrap = document.getElementById('subjectTabs');
     wrap.innerHTML = '';
-    DATA.subjects.forEach(s => {
+    ['gseb', 'cbse'].forEach(bKey => {
+      const bb = document.createElement('button');
+      bb.className = 'subj-tab' + (activeBoard === bKey ? ' active' : '');
+      bb.style.borderStyle = 'dashed';
+      bb.textContent = bKey.toUpperCase();
+      bb.addEventListener('click', () => {
+        activeBoard = bKey;
+        const first = DATA.subjects.find(x => (x.board || 'gseb') === activeBoard);
+        if (first) activeSubjId = first.id;
+        renderTabs();
+        renderSubject();
+      });
+      wrap.appendChild(bb);
+    });
+    DATA.subjects.filter(s => (s.board || 'gseb') === activeBoard).forEach(s => {
       const b = document.createElement('button');
       b.className = 'subj-tab' + (s.id === activeSubjId ? ' active' : '');
       b.textContent = `${lang === 'gu' ? s.nameGu : s.name} (${s.code})`;
