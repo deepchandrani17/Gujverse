@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" style="font-size:15px;">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chemical Reactions &amp; Equations · GujVerse Smart Board</title>
+<meta name="theme-color" content="#2a1d5c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --hdr: linear-gradient(135deg, #2a1d5c 0%, #4338ca 55%, #6d28d9 100%);
+    --bg: radial-gradient(circle at 15% 15%, #f3e8ff 0%, #fef9c3 48%, #e0f2fe 100%);
+    --ink: #1e1b4b;
+    --muted: #475569;
+    --card: rgba(255, 255, 255, 0.94);
+    --accent: #7c3aed;
+    --amber: #f59e0b;
+    --border: rgba(99, 102, 241, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Header */
+  header {
+    background: var(--hdr);
+    color: #fff;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    box-shadow: 0 6px 20px rgba(42, 29, 92, 0.28);
+    z-index: 20;
+  }
+  .h-left, .h-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .h-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fff;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+  }
+  .h-btn:hover { background: rgba(255, 255, 255, 0.25); transform: translateY(-1px); }
+  .brand-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.1); padding: 0.25rem 0.7rem; border-radius: 999px;
+    cursor: pointer;
+  }
+  .dc-badge {
+    width: 1.8rem; height: 1.8rem; border-radius: 50%;
+    background: #fbbf24; color: #1e1b4b; font-family: 'Fredoka', sans-serif;
+    font-weight: 700; display: grid; place-items: center; font-size: 0.85rem;
+  }
+  .chapter-pill {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  }
+  @media (max-width: 900px) { .chapter-pill { display: none; } }
+
+  /* Main Stage */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide-card {
+    max-width: 68rem;
+    width: 100%;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 1.6rem;
+    padding: 1.8rem 2rem;
+    box-shadow: 0 22px 45px -18px rgba(42, 29, 92, 0.25);
+    animation: fadeUp .28s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.8rem;
+    align-items: center;
+  }
+  @media (max-width: 800px) { .welcome-grid { grid-template-columns: 1fr; } }
+
+  .badge-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .pill {
+    font-size: 0.76rem; font-weight: 800; padding: 0.28rem 0.7rem; border-radius: 999px;
+    background: #ede9fe; color: #5b21b6;
+  }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.teal { background: #ccfbf1; color: #115e59; }
+
+  h1.display {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    line-height: 1.12;
+    background: linear-gradient(90deg, #4338ca, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+  }
+  h2.slide-h {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    color: #312e81;
+    margin-bottom: 0.6rem;
+  }
+  .lead { font-size: 1.05rem; line-height: 1.65; color: var(--muted); margin-bottom: 1rem; }
+
+  .cta-row { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .cta {
+    border: none; border-radius: 0.9rem; padding: 0.72rem 1.3rem;
+    font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    transition: transform .15s;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta.primary { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff; box-shadow: 0 10px 20px -8px rgba(109,40,217,.6); }
+  .cta.ghost { background: #f5f3ff; color: #4c1d95; border: 1.5px solid #c4b5fd; }
+
+  /* Animated Lab & Conveyor */
+  .lab-box {
+    background: linear-gradient(160deg, #ede9fe, #fef3c7);
+    border-radius: 1.4rem;
+    padding: 1.2rem;
+    text-align: center;
+    border: 1.5px solid #ddd6fe;
+  }
+  .float-y { animation: floatY 3.2s ease-in-out infinite; }
+  @keyframes floatY { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
+  .conveyor {
+    margin-top: 0.8rem;
+    background: #1e1b4b;
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.45rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee {
+    display: inline-block;
+    animation: marquee 14s linear infinite;
+    font-size: 1.25rem;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Interactive Boxes */
+  .cue-btn {
+    background: #fef3c7; border: 1.5px solid #fcd34d; color: #92400e;
+    padding: 0.45rem 0.9rem; border-radius: 0.75rem; font-weight: 800; cursor: pointer;
+    margin-bottom: 0.7rem;
+  }
+  .cue-box {
+    display: none; background: #fffbeb; border-left: 4px solid #f59e0b;
+    padding: 0.75rem 1rem; border-radius: 0.6rem; margin-bottom: 0.9rem; color: #78350f;
+  }
+  .cue-box.open { display: block; }
+
+  .reveal-box {
+    background: #f5f3ff; border: 1.5px dashed #8b5cf6; border-radius: 1rem;
+    padding: 1rem 1.15rem; cursor: pointer; margin-top: 0.6rem;
+  }
+  .reveal-ans { display: none; margin-top: 0.5rem; font-weight: 700; color: #1e1b4b; }
+  .reveal-box.open .reveal-ans { display: block; }
+
+  .eq-card {
+    background: #1e1b4b; color: #fde68a; font-family: 'Fredoka', sans-serif;
+    padding: 0.9rem 1.2rem; border-radius: 0.9rem; font-size: 1.15rem;
+    margin: 0.7rem 0; letter-spacing: .3px;
+  }
+
+  /* Quiz Battle */
+  .quiz-teams { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .team-box {
+    flex: 1; min-width: 11rem; padding: 0.7rem 1rem; border-radius: 1rem;
+    display: flex; justify-content: space-between; align-items: center; font-weight: 800;
+  }
+  .team-a { background: #ede9fe; color: #4c1d95; border: 2px solid #8b5cf6; }
+  .team-b { background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; }
+  .q-opt {
+    display: block; width: 100%; text-align: left; margin-top: 0.5rem;
+    padding: 0.65rem 1rem; border-radius: 0.8rem; border: 1.5px solid var(--border);
+    background: #f8fafc; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+  }
+  .q-opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .q-opt.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  /* Bottom Nav */
+  nav.bottom-nav {
+    background: rgba(255, 255, 255, 0.92);
+    border-top: 1px solid var(--border);
+    position: relative;
+    padding: 0.55rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+  }
+  .prog-bar {
+    position: absolute; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, #7c3aed, #f59e0b);
+    transition: width .25s ease;
+  }
+  .nav-chips { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+  .chip-btn {
+    border: 1px solid var(--border); background: #f5f3ff; color: #4c1d95;
+    padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 800; font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .chip-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-arrow {
+    border: none; background: var(--accent); color: #fff;
+    padding: 0.45rem 1rem; border-radius: 0.7rem; font-weight: 800; cursor: pointer;
+  }
+  .nav-arrow:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Drawer & Popovers */
+  aside.drawer {
+    position: fixed; top: 0; left: -20rem; width: 19rem; height: 100%;
+    background: #fff; box-shadow: 12px 0 35px rgba(30,27,75,.25);
+    z-index: 40; padding: 1.2rem; overflow-y: auto; transition: left .25s ease;
+  }
+  aside.drawer.open { left: 0; }
+  .drawer-item {
+    display: block; width: 100%; text-align: left; padding: 0.55rem 0.75rem;
+    border-radius: 0.65rem; border: none; background: transparent;
+    font-weight: 700; cursor: pointer; margin-bottom: 0.25rem; color: var(--ink);
+  }
+  .drawer-item.active { background: #ede9fe; color: #5b21b6; }
+
+  .popover {
+    position: fixed; top: 3.8rem; right: 1rem; background: #fff;
+    border: 1.5px solid var(--border); border-radius: 1rem; padding: 1rem;
+    box-shadow: 0 18px 35px rgba(30,27,75,.22); z-index: 35; display: none; width: 16rem;
+  }
+  .popover.open { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-left">
+    <button class="h-btn" id="mapBtn">☰ Lesson Map</button>
+    <div class="brand-pill" id="homeBtn" title="Go to welcome slide">
+      <span class="dc-badge">DC</span>
+      <div>
+        <div style="font-family:'Fredoka',sans-serif;font-size:.92rem;line-height:1.1;">GujVerse · Deep Chandrani</div>
+        <div style="font-size:.7rem;opacity:.85;">Smart-Board Science Sample</div>
+      </div>
+    </div>
+  </div>
+  <div class="chapter-pill">⚗️ Class 10 · Science · Ch 1: Chemical Reactions</div>
+  <div class="h-right">
+    <button class="h-btn" id="timerToggle">⏱ Timer</button>
+    <button class="h-btn" id="pickerToggle">🎲 Pick Student</button>
+    <button class="h-btn" id="fontDown">A-</button>
+    <button class="h-btn" id="fontUp">A+</button>
+    <button class="h-btn" id="fsBtn">⛶ Full Screen</button>
+  </div>
+</header>
+
+<aside class="drawer" id="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem;">
+    <strong style="font-family:'Fredoka',sans-serif;font-size:1.1rem;">Lesson Map (8 Slides)</strong>
+    <button class="chip-btn" id="closeDrawer">✕</button>
+  </div>
+  <div id="drawerList"></div>
+</aside>
+
+<div class="popover" id="timerPop">
+  <strong style="display:block;margin-bottom:0.4rem;">Classroom Timer</strong>
+  <div id="timerDisplay" style="font-family:'Fredoka',sans-serif;font-size:2rem;color:#4338ca;margin-bottom:0.5rem;">01:00</div>
+  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+    <button class="chip-btn" onclick="setTimer(30)">30s</button>
+    <button class="chip-btn" onclick="setTimer(60)">1m</button>
+    <button class="chip-btn" onclick="setTimer(120)">2m</button>
+  </div>
+  <div style="display:flex;gap:0.5rem;">
+    <button class="nav-arrow" id="startTimerBtn" style="padding:0.35rem 0.8rem;">▶ Start</button>
+    <button class="chip-btn" id="resetTimerBtn">↺ Reset</button>
+  </div>
+</div>
+
+<div class="popover" id="pickerPop">
+  <strong style="display:block;margin-bottom:0.4rem;">Lucky Student Picker</strong>
+  <div style="font-size:.82rem;color:var(--muted);margin-bottom:0.4rem;">Class Strength: <input id="classSize" type="number" value="40" min="5" max="100" style="width:3.5rem;padding:2px 4px;border-radius:6px;border:1px solid #cbd5e1;" /></div>
+  <div id="pickedRoll" style="font-family:'Fredoka',sans-serif;font-size:2rem;color:#7c3aed;margin:0.4rem 0;">Roll #—</div>
+  <button class="nav-arrow" id="pickBtn" style="width:100%;">🎲 Pick Random Roll</button>
+</div>
+
+<main id="stage"></main>
+
+<nav class="bottom-nav">
+  <div class="prog-bar" id="progBar"></div>
+  <button class="nav-arrow" id="prevBtn">&larr; Prev</button>
+  <div class="nav-chips" id="navChips"></div>
+  <div style="display:flex;align-items:center;gap:0.6rem;">
+    <span id="slideCount" style="font-weight:800;font-size:0.85rem;color:#4338ca;">1 / 8</span>
+    <button class="nav-arrow" id="nextBtn">Next &rarr;</button>
+  </div>
+</nav>
+
+<script>
+const SLIDES = [
+  {
+    mod: 'Opening', icon: '⚗️', type: 'welcome',
+    title: 'Chemical Reactions & Equations',
+    subtitle: 'From burning magnesium ribbons to preventing rancidity — an interactive smart-board tour of Class 10 Science Chapter 1.'
+  },
+  {
+    mod: 'Basics', icon: '🔥', type: 'concept',
+    title: 'Signs of a Chemical Reaction',
+    cue: 'Ask students: What happens when you burn a magnesium ribbon in air? (Dazzling white flame → MgO ash).',
+    text: 'A chemical reaction forms new substances with new properties. Four observable signs are: change in state, change in colour, evolution of gas, and change in temperature.',
+    eq: '2Mg(s) + O₂(g)  →  2MgO(s)  (White dazzling flame)',
+    revealLabel: '⚡ Tap to Reveal: Why do we clean Mg ribbon with sandpaper?',
+    revealAns: 'To remove the protective layer of basic magnesium carbonate / oxide formed on its surface.'
+  },
+  {
+    mod: 'Basics', icon: '⚖️', type: 'concept',
+    title: 'Law of Conservation & Balancing',
+    cue: 'Remind students: Never change subscripts inside chemical formulas—only change coefficients!',
+    text: 'Total mass of reactants equals total mass of products. We balance atoms step-by-step using the hit-and-trial method.',
+    eq: '3Fe(s) + 4H₂O(g)  →  Fe₃O₄(s) + 4H₂(g)',
+    revealLabel: '⚡ Tap to Reveal: Why must every equation be balanced?',
+    revealAns: 'Matter can neither be created nor destroyed in a chemical reaction (Law of Conservation of Mass).'
+  },
+  {
+    mod: 'Types', icon: '➕', type: 'concept',
+    title: 'Combination & Exothermic Reactions',
+    cue: 'Real-life link: Whitewashing walls uses slaked lime Ca(OH)₂ which reacts with CO₂ to form shiny CaCO₃.',
+    text: 'Two or more reactants combine to form a single product. Reactions that release heat are exothermic (e.g., respiration and quicklime + water).',
+    eq: 'CaO(s) + H₂O(l)  →  Ca(OH)₂(aq) + Heat',
+    revealLabel: '⚡ Tap to Reveal: Why is respiration called exothermic?',
+    revealAns: 'Glucose reacts with oxygen in cells to release energy needed for life processes.'
+  },
+  {
+    mod: 'Types', icon: '💥', type: 'concept',
+    title: 'Thermal, Electrolytic & Photolytic Decomposition',
+    cue: 'Compare the 3 energy sources: Heat (Δ), Electricity, and Sunlight.',
+    text: 'A single reactant breaks down into simpler products using heat (CaCO₃ → CaO + CO₂), electricity (2H₂O → 2H₂ + O₂), or sunlight (2AgCl → 2Ag + Cl₂).',
+    eq: '2AgCl(s)  —(Sunlight)→  2Ag(s) + Cl₂(g)',
+    revealLabel: '⚡ Tap to Reveal: Where is AgBr/AgCl decomposition used?',
+    revealAns: 'In black-and-white photography!'
+  },
+  {
+    mod: 'Types', icon: '🔄', type: 'concept',
+    title: 'Displacement & Double Displacement',
+    cue: 'Demo idea: Iron nail dipped in blue CuSO₄ turns it pale green (FeSO₄) with a brown Cu coating.',
+    text: 'A more reactive metal displaces a less reactive metal. Double displacement exchanges ions between two solutions, often forming an insoluble precipitate.',
+    eq: 'Na₂SO₄(aq) + BaCl₂(aq)  →  BaSO₄(s)↓ + 2NaCl(aq)',
+    revealLabel: '⚡ Tap to Reveal: What colour is the BaSO₄ precipitate?',
+    revealAns: 'White insoluble precipitate of Barium Sulphate.'
+  },
+  {
+    mod: 'Redox', icon: '🛡️', type: 'concept',
+    title: 'Oxidation, Reduction, Corrosion & Rancidity',
+    cue: 'Connect to daily life: Why are potato chip bags flushed with Nitrogen?',
+    text: 'Oxidation is gain of O₂ / loss of H₂; Reduction is loss of O₂ / gain of H₂. Corrosion rusts iron, while rancidity spoils fats/oils—prevented by nitrogen flushing.',
+    eq: 'CuO + H₂  —(Heat)→  Cu + H₂O',
+    revealLabel: '⚡ Tap to Reveal: Which substance is reduced in CuO + H₂?',
+    revealAns: 'CuO is reduced to Cu (loses oxygen); H₂ is oxidised to H₂O.'
+  },
+  {
+    mod: 'Wrap-Up', icon: '🏆', type: 'quiz',
+    title: 'Team Quiz Battle! (Proton vs. Electron)',
+    questions: [
+      { q: 'Chips packets are flushed with which gas to prevent rancidity?', opts: ['Oxygen', 'Nitrogen', 'Chlorine', 'Hydrogen'], ans: 1 },
+      { q: 'In 2H₂O → 2H₂ + O₂, the volume ratio of H₂ to O₂ collected is:', opts: ['1 : 1', '2 : 1', '1 : 2', '3 : 1'], ans: 1 },
+      { q: 'Which reaction is used in black-and-white photography?', opts: ['2AgCl → 2Ag + Cl₂', 'CaO + H₂O → Ca(OH)₂', 'Fe + CuSO₄ → FeSO₄ + Cu', 'Zn + H₂SO₄ → ZnSO₄ + H₂'], ans: 0 }
+    ]
+  }
+];
+
+let cur = 0, qIdx = 0, scoreA = 0, scoreB = 0, turnA = true;
+let timerSec = 60, timerInt = null, fontPx = 15;
+
+function render() {
+  const s = SLIDES[cur];
+  const stage = document.getElementById('stage');
+  if (s.type === 'welcome') {
+    stage.innerHTML = `
+      <div class="slide-card welcome-grid">
+        <div>
+          <div class="badge-row">
+            <span class="pill">📘 Class 10 · Science</span>
+            <span class="pill teal">⚗️ Chapter 1</span>
+            <span class="pill amber">🎯 Smart-Board Sample</span>
+          </div>
+          <h1 class="display">${s.title}</h1>
+          <p class="lead">${s.subtitle}</p>
+          <div class="cta-row">
+            <button class="cta primary" onclick="go(1)">🚀 Start the Journey</button>
+            <button class="cta ghost" onclick="toggleDrawer(true)">🗺️ Lesson Map</button>
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="float-y">
+            <svg width="210" height="165" viewBox="0 0 210 165" fill="none">
+              <rect x="20" y="20" width="170" height="125" rx="22" fill="#fff" stroke="#c4b5fd" stroke-width="3"/>
+              <path d="M85 40 H125 M95 40 V70 L68 122 Q65 130 74 130 H136 Q145 130 142 122 L115 70 V40" stroke="#4338ca" stroke-width="5" stroke-linejoin="round" fill="#ede9fe"/>
+              <circle cx="95" cy="108" r="7" fill="#7c3aed"/>
+              <circle cx="116" cy="96" r="5" fill="#f59e0b"/>
+              <circle cx="106" cy="116" r="4" fill="#ec4899"/>
+            </svg>
+          </div>
+          <div class="conveyor"><span class="marquee">⚗️ &nbsp; 🧪 &nbsp; 🔥 &nbsp; 💧 &nbsp; ⚡ &nbsp; 🧬 &nbsp; 🔬 &nbsp; ⚗️ &nbsp; 🧪 &nbsp; 🔥 &nbsp; 💧 &nbsp; ⚡ &nbsp; 🧬 &nbsp; 🔬 &nbsp;</span></div>
+        </div>
+      </div>`;
+  } else if (s.type === 'concept') {
+    stage.innerHTML = `
+      <div class="slide-card">
+        <div class="badge-row"><span class="pill">${s.icon} ${s.mod}</span><span class="pill amber">Slide ${cur + 1} of ${SLIDES.length}</span></div>
+        <h2 class="slide-h">${s.title}</h2>
+        <button class="cue-btn" onclick="this.nextElementSibling.classList.toggle('open')">🎬 Teacher Cue</button>
+        <div class="cue-box">${s.cue}</div>
+        <p class="lead">${s.text}</p>
+        <div class="eq-card">${s.eq}</div>
+        <div class="reveal-box" onclick="this.classList.toggle('open')">
+          <strong style="color:#5b21b6;">${s.revealLabel}</strong>
+          <div class="reveal-ans">${s.revealAns}</div>
+        </div>
+      </div>`;
+  } else {
+    const q = s.questions[qIdx];
+    stage.innerHTML = `
+      <div class="slide-card">
+        <h2 class="slide-h">${s.icon} ${s.title}</h2>
+        <div class="quiz-teams">
+          <div class="team-box team-a"><span>⚛️ Team Proton ${turnA ? '(Turn)' : ''}</span><span>${scoreA}</span></div>
+          <div class="team-box team-b"><span>⚡ Team Electron ${!turnA ? '(Turn)' : ''}</span><span>${scoreB}</span></div>
+        </div>
+        <p style="font-weight:800;font-size:1.08rem;margin-bottom:0.5rem;">Q${qIdx + 1}: ${q.q}</p>
+        <div>${q.opts.map((o, i) => `<button class="q-opt" onclick="answerQuiz(this, ${i}, ${q.ans})">${o}</button>`).join('')}</div>
+        <div style="margin-top:0.9rem;display:flex;justify-content:flex-end;">
+          <button class="chip-btn" onclick="nextQ()">Next Question &rarr;</button>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('progBar').style.width = `${((cur + 1) / SLIDES.length) * 100}%`;
+  document.getElementById('slideCount').textContent = `${cur + 1} / ${SLIDES.length}`;
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').disabled = cur === SLIDES.length - 1;
+  document.getElementById('navChips').innerHTML = SLIDES.map((sl, i) =>
+    `<button class="chip-btn ${i === cur ? 'active' : ''}" onclick="go(${i})">${sl.icon} ${i + 1}</button>`
+  ).join('');
+  document.getElementById('drawerList').innerHTML = SLIDES.map((sl, i) =>
+    `<button class="drawer-item ${i === cur ? 'active' : ''}" onclick="go(${i});toggleDrawer(false)">${sl.icon} ${i + 1}. ${sl.title}</button>`
+  ).join('');
+}
+
+function go(i) { cur = i; render(); }
+function toggleDrawer(open) { document.getElementById('drawer').classList.toggle('open', open); }
+function answerQuiz(btn, picked, ans) {
+  if (picked === ans) { btn.classList.add('ok'); if (turnA) scoreA += 10; else scoreB += 10; }
+  else { btn.classList.add('bad'); }
+  turnA = !turnA;
+}
+function nextQ() { qIdx = (qIdx + 1) % SLIDES[SLIDES.length - 1].questions.length; render(); }
+function setTimer(sec) { timerSec = sec; updateTimer(); }
+function updateTimer() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+document.getElementById('mapBtn').onclick = () => toggleDrawer(true);
+document.getElementById('closeDrawer').onclick = () => toggleDrawer(false);
+document.getElementById('homeBtn').onclick = () => go(0);
+document.getElementById('prevBtn').onclick = () => { if (cur > 0) go(cur - 1); };
+document.getElementById('nextBtn').onclick = () => { if (cur < SLIDES.length - 1) go(cur + 1); };
+document.getElementById('fontUp').onclick = () => { fontPx = Math.min(20, fontPx + 1.5); document.documentElement.style.fontSize = fontPx + 'px'; };
+document.getElementById('fontDown').onclick = () => { fontPx = Math.max(12, fontPx - 1.5); document.documentElement.style.fontSize = fontPx + 'px'; };
+document.getElementById('fsBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+document.getElementById('timerToggle').onclick = () => document.getElementById('timerPop').classList.toggle('open');
+document.getElementById('pickerToggle').onclick = () => document.getElementById('pickerPop').classList.toggle('open');
+document.getElementById('startTimerBtn').onclick = () => {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; return; }
+  timerInt = setInterval(() => { if (timerSec > 0) { timerSec--; updateTimer(); } else { clearInterval(timerInt); timerInt = null; } }, 1000);
+};
+document.getElementById('resetTimerBtn').onclick = () => { clearInterval(timerInt); timerInt = null; setTimer(60); };
+document.getElementById('pickBtn').onclick = () => {
+  const max = Number(document.getElementById('classSize').value) || 40;
+  document.getElementById('pickedRoll').textContent = `Roll #${Math.floor(Math.random() * max) + 1}`;
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' && cur < SLIDES.length - 1) go(cur + 1);
+  if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
+});
+
+render();
+</script>
+</body>
+</html>
