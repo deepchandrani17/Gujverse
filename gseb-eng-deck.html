@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GSEB English (FL · 006) Interactive Board — GujVerse</title>
+<meta name="theme-color" content="#312e81">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: radial-gradient(circle at 12% 18%, #ede9fe 0%, #fef9c3 45%, #e0f2fe 100%);
+    --hdr: linear-gradient(135deg, #2e1065 0%, #4338ca 60%, #6d28d9 100%);
+    --card: rgba(255, 255, 255, 0.92);
+    --ink: #1e1b4b;
+    --muted: #475569;
+    --accent: #7c3aed;
+    --accent-2: #f59e0b;
+    --border: rgba(99, 102, 241, 0.22);
+    --shadow: 0 18px 40px -15px rgba(49, 46, 129, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--hdr);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 20px rgba(30, 27, 75, 0.25);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+  }
+  .brand-badge {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid #fbbf24;
+    display: grid;
+    place-items: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    color: #fde68a;
+  }
+  .brand-title { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; letter-spacing: .2px; }
+  .brand-sub { font-size: 0.78rem; opacity: 0.85; }
+  .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .15s, background .15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+  .btn.amber { background: #f59e0b; color: #1e1b4b; border-color: #fbbf24; }
+  .btn.amber:hover { background: #fbbf24; }
+
+  .sec-bar {
+    max-width: 1120px;
+    width: 100%;
+    margin: 18px auto 0;
+    padding: 0 18px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sec-pill {
+    border: 1.5px solid var(--border);
+    background: rgba(255,255,255,0.75);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .sec-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 8px 18px -6px rgba(124, 58, 237, 0.55);
+  }
+
+  main {
+    max-width: 1120px;
+    width: 100%;
+    margin: 18px auto 28px;
+    padding: 0 18px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .tag.gold { background: #fef3c7; color: #92400e; }
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    background: linear-gradient(90deg, #4338ca, #7c3aed, #db2777);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .desc { font-size: 1.02rem; line-height: 1.65; color: var(--muted); margin-bottom: 16px; }
+  .gu-box {
+    background: #f5f3ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    color: #312e81;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .gu-box.show { display: block; }
+
+  .flip-box {
+    background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+    border: 1.5px dashed #818cf8;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .flip-box:hover { transform: scale(1.01); }
+  .flip-label { font-weight: 800; font-size: 0.85rem; color: #4f46e5; margin-bottom: 4px; }
+  .flip-ans { font-weight: 700; color: #1e1b4b; display: none; margin-top: 6px; }
+  .flip-box.open .flip-ans { display: block; }
+
+  .visual-stage {
+    background: linear-gradient(160deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+    border-radius: 24px;
+    padding: 24px;
+    color: #fff;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .float-svg { animation: floatY 3.6s ease-in-out infinite; }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .nav-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .modal {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    place-items: center;
+    padding: 18px;
+    z-index: 50;
+  }
+  .modal.open { display: grid; }
+  .modal-card {
+    background: #fff;
+    color: var(--ink);
+    max-width: 560px;
+    width: 100%;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .opt-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+</style>
+</head>
+<body>
+<header>
+  <a href="blueprint.html?board=gseb&subj=eng-006" class="brand">
+    <span class="brand-badge">DC</span>
+    <div>
+      <div class="brand-title">GSEB English (FL · 006) Smart Board</div>
+      <div class="brand-sub">GujVerse · Distinct Interactive Classroom Mode</div>
+    </div>
+  </a>
+  <div class="hdr-actions">
+    <button class="btn" id="guToggleBtn">EN / ગુજ</button>
+    <button class="btn" id="timerBtn">⏱ 1:00</button>
+    <button class="btn amber" id="quizBtn">🎯 Section Quiz</button>
+    <a href="blueprint.html?board=gseb&subj=eng-006" class="btn">&larr; Blueprints</a>
+  </div>
+</header>
+
+<div class="sec-bar" id="secBar"></div>
+
+<main>
+  <section class="card">
+    <div>
+      <div class="tag-row" id="tagRow"></div>
+      <h1 id="secTitle">Loading...</h1>
+      <p class="desc" id="secDesc"></p>
+      <div class="gu-box" id="guBox"></div>
+      <div class="flip-box" id="flipBox">
+        <div class="flip-label">💡 Tap to Reveal Board Exam Lock Tip</div>
+        <div class="flip-ans" id="flipAns"></div>
+      </div>
+    </div>
+    <div class="nav-foot">
+      <button class="nav-btn" id="prevSec">&larr; Previous</button>
+      <span id="secCounter" style="font-weight:800;color:#4338ca;">1 / 5</span>
+      <button class="nav-btn" id="nextSec">Next &rarr;</button>
+    </div>
+  </section>
+
+  <aside class="visual-stage">
+    <div>
+      <div style="font-weight:800;font-size:.82rem;letter-spacing:.8px;text-transform:uppercase;opacity:.85;" id="stageKicker">Section A · 16 Marks</div>
+      <h2 style="font-family:'Fredoka',sans-serif;font-size:1.6rem;margin-top:6px;" id="stageHeading">Reading &amp; Comprehension</h2>
+    </div>
+    <div class="float-svg" style="margin:20px auto;">
+      <svg width="240" height="190" viewBox="0 0 240 190" fill="none" aria-hidden="true">
+        <rect x="24" y="28" width="192" height="134" rx="20" fill="rgba(255,255,255,0.14)" stroke="#fde68a" stroke-width="3"/>
+        <path d="M52 68 H188 M52 96 H162 M52 124 H140" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="184" cy="126" r="22" fill="#f59e0b"/>
+        <path d="M175 126 L182 133 L195 119" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div style="font-size:.9rem;opacity:.92;line-height:1.5;" id="stageNote">
+      Master all 5 sections of GSEB English (FL · 006) with zero-login, distraction-free revision.
+    </div>
+  </aside>
+</main>
+
+<div class="modal" id="quizModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-family:'Fredoka',sans-serif;font-size:1.25rem;" id="qTitle">Section Quiz</strong>
+      <button class="nav-btn" id="closeQuiz" style="padding:6px 12px;">Close</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    sec: 'Section A', marks: '16 Marks', tag: 'Prose & Poetry',
+    title: 'Section A — Reading & Textbook Comprehension',
+    desc: 'Focuses on unseen/seen prose passages, MCQs, and short comprehension questions from First Flight. Read the questions first, then scan the passage for exact keywords.',
+    gu: 'ગુજરાતી ટિપ: પહેલા પ્રશ્નો વાંચો અને પછી પેરેગ્રાફમાંથી સીધા જવાબ શોધો.',
+    tip: 'Never copy full paragraphs blindly—quote the exact 1–2 relevant lines and underline key terms.',
+    quiz: { q: 'What is the best strategy for Section A unseen passages?', opts: ['Memorize the whole passage', 'Read questions first, then scan keywords', 'Skip MCQs', 'Write 10-line answers'], ans: 1 }
+  },
+  {
+    sec: 'Section B', marks: '16 Marks', tag: 'Poetry & Supplementary',
+    title: 'Section B — Poetry Stanzas & Footprints Without Feet',
+    desc: 'Covers figure-of-speech identification (simile, metaphor, personification, alliteration), stanza-based questions, and character-driven questions from Footprints Without Feet.',
+    gu: 'ગુજરાતી ટિપ: કવિતાના અલંકાર (Figures of Speech) અને પાત્રોના ગુણધર્મો ખાસ તૈયાર કરો.',
+    tip: 'In Figures of Speech, name the device clearly and quote the exact phrase showing it.',
+    quiz: { q: '"The fog comes on little cat feet" uses which figure of speech?', opts: ['Simile', 'Metaphor', 'Oxymoron', 'Pun'], ans: 1 }
+  },
+  {
+    sec: 'Section C', marks: '18 Marks', tag: 'Grammar Lock',
+    title: 'Section C — Rectification, Punctuation & Reported Speech',
+    desc: 'High-scoring grammar block: error rectification, punctuation, indirect narration, transformation of sentences, and determiners/prepositions.',
+    gu: 'ગુજરાતી ટિપ: કાળ (Tense) અને Direct-Indirect Speech ના નિયમો પર ખાસ ધ્યાન આપો.',
+    tip: 'In Reported Speech, always check 3 things: reporting verb tense, pronoun shift, and time/place words (now → then).',
+    quiz: { q: 'In indirect speech, "today" changes to:', opts: ['yesterday', 'that day', 'tomorrow', 'this day'], ans: 1 }
+  },
+  {
+    sec: 'Section D', marks: '16 Marks', tag: 'Comprehension & Data',
+    title: 'Section D — Unseen Passage, Poem & Data Interpretation',
+    desc: 'Tests reading speed and visual/data interpretation (tables, charts, or advertisements) alongside concise note-making or summary.',
+    gu: 'ગુજરાતી ટિપ: ચાર્ટ કે ટેબલના પ્રશ્નોમાં આંકડા અને એકમો (units) ચોક્કસ લખો.',
+    tip: 'For data interpretation, compare highest vs. lowest values and state exact units.',
+    quiz: { q: 'Which detail is most critical in data-interpretation answers?', opts: ['Personal opinion', 'Exact figures and units', 'Poetic language', 'Long introduction'], ans: 1 }
+  },
+  {
+    sec: 'Section E', marks: '14 Marks', tag: 'Writing Skills',
+    title: 'Section E — Essay, Email, Report & Story Writing',
+    desc: 'Structured writing tasks: formal/informal emails, report writing (date, place, past tense), and essay/story writing with clear beginning, body, and conclusion.',
+    gu: 'ગુજરાતી ટિપ: Email અને Report નું ફોર્મેટ (Date, Subject, Salutation) સ્વચ્છ રાખો.',
+    tip: 'Reports are always written in past tense with a clear headline, date, and place.',
+    quiz: { q: 'Which tense is standard for Report Writing?', opts: ['Future Continuous', 'Past Tense', 'Present Continuous', 'Imperative'], ans: 1 }
+  }
+];
+
+let idx = 0, showGu = false, timerSec = 60, timerId = null;
+const params = new URLSearchParams(location.search);
+const unitParam = Number(params.get('ch'));
+if (unitParam >= 1 && unitParam <= SECTIONS.length) idx = unitParam - 1;
+
+function render() {
+  const s = SECTIONS[idx];
+  document.getElementById('secBar').innerHTML = SECTIONS.map((item, i) =>
+    `<button class="sec-pill ${i === idx ? 'active' : ''}" data-i="${i}">${item.sec}</button>`
+  ).join('');
+  document.querySelectorAll('.sec-pill').forEach(b => b.onclick = () => { idx = Number(b.dataset.i); render(); });
+  document.getElementById('tagRow').innerHTML = `<span class="tag">${s.sec}</span><span class="tag gold">${s.marks}</span><span class="tag">${s.tag}</span>`;
+  document.getElementById('secTitle').textContent = s.title;
+  document.getElementById('secDesc').textContent = s.desc;
+  const guBox = document.getElementById('guBox');
+  guBox.textContent = s.gu;
+  guBox.classList.toggle('show', showGu);
+  document.getElementById('flipAns').textContent = s.tip;
+  document.getElementById('flipBox').classList.remove('open');
+  document.getElementById('secCounter').textContent = `${idx + 1} / ${SECTIONS.length}`;
+  document.getElementById('prevSec').disabled = idx === 0;
+  document.getElementById('nextSec').disabled = idx === SECTIONS.length - 1;
+  document.getElementById('stageKicker').textContent = `${s.sec} · ${s.marks}`;
+  document.getElementById('stageHeading').textContent = s.tag;
+}
+
+document.getElementById('flipBox').onclick = () => document.getElementById('flipBox').classList.toggle('open');
+document.getElementById('prevSec').onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById('nextSec').onclick = () => { if (idx < SECTIONS.length - 1) { idx++; render(); } };
+document.getElementById('guToggleBtn').onclick = () => { showGu = !showGu; render(); };
+
+document.getElementById('timerBtn').onclick = () => {
+  if (timerId) { clearInterval(timerId); timerId = null; timerSec = 60; document.getElementById('timerBtn').textContent = '⏱ 1:00'; return; }
+  timerId = setInterval(() => {
+    timerSec--;
+    if (timerSec <= 0) { clearInterval(timerId); timerId = null; document.getElementById('timerBtn').textContent = '⏱ Done!'; return; }
+    const m = Math.floor(timerSec / 60), s = String(timerSec % 60).padStart(2, '0');
+    document.getElementById('timerBtn').textContent = `⏱ ${m}:${s}`;
+  }, 1000);
+};
+
+document.getElementById('quizBtn').onclick = () => {
+  const s = SECTIONS[idx];
+  document.getElementById('qTitle').textContent = `${s.sec} Quick Check`;
+  document.getElementById('quizBody').innerHTML = `<p style="font-weight:700;margin-bottom:10px;">${s.quiz.q}</p>` +
+    s.quiz.opts.map((o, i) => `<button class="opt-btn" data-o="${i}">${o}</button>`).join('');
+  document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.onclick = () => {
+      const picked = Number(btn.dataset.o);
+      btn.classList.add(picked === s.quiz.ans ? 'ok' : 'bad');
+    };
+  });
+  document.getElementById('quizModal').classList.add('open');
+};
+document.getElementById('closeQuiz').onclick = () => document.getElementById('quizModal').classList.remove('open');
+
+render();
+</script>
+</body>
+</html>
