@@ -259,34 +259,6 @@ async function boot() {
   } catch (e) {}
   if (subj === 'eng-006') {
     chapters = GSEB_ENG;
-  } else if (s.type === 'ar') {
-    stage.innerHTML = `
-      <div class="slide-card">
-        <div class="badge-row"><span class="pill">🔗 ${s.mod}</span><span class="pill amber">CBSE 3-Step Algorithm</span></div>
-        <h2 class="slide-h">${s.title}</h2>
-        <div style="background:#f5f3ff;padding:0.9rem 1.1rem;border-radius:0.9rem;margin-bottom:0.7rem;"><strong>Assertion (A):</strong> ${s.assertion}</div>
-        <div style="background:#fef3c7;padding:0.9rem 1.1rem;border-radius:0.9rem;margin-bottom:0.9rem;"><strong>Reason (R):</strong> ${s.reason}</div>
-        <div class="reveal-box" onclick="this.classList.toggle('open')">
-          <strong style="color:#5b21b6;">🔗 Tap to Test "[A] BECAUSE [R]"</strong>
-          <div class="reveal-ans">${s.verdict}</div>
-        </div>
-      </div>`;
-  } else if (s.type === 'pyq') {
-    stage.innerHTML = `
-      <div class="slide-card">
-        <div class="badge-row"><span class="pill">📜 ${s.mod}</span><span class="pill teal">${s.pyqs.length} High-Frequency PYQs</span></div>
-        <h2 class="slide-h">${s.title}</h2>
-        <div style="display:grid;gap:0.7rem;max-height:52vh;overflow-y:auto;padding-right:4px;">
-          ${s.pyqs.map(p => `
-            <div class="reveal-box" style="margin-top:0;" onclick="this.classList.toggle('open')">
-              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-                <strong style="color:#312e81;">${p.title}</strong>
-                <span class="pill amber">${p.badge || p.tag || 'Board PYQ'} ${p.marks ? '· ' + p.marks : ''}</span>
-              </div>
-              <div class="reveal-ans">${p.notes || p.detail || 'Review NCERT/GSEB marking scheme keywords.'}</div>
-            </div>`).join('')}
-        </div>
-      </div>`;
   } else {
     const url = DATA_MAP[subj] || 'data/cbse-sci-chapters.json';
     const res = await fetch(url);
@@ -367,6 +339,34 @@ function render() {
         <div class="reveal-box" onclick="this.classList.toggle('open')">
           <strong style="color:#5b21b6;">⚡ Tap to Reveal Board Exam Tip</strong>
           <div class="reveal-ans">Focus on exact NCERT/GSEB keywords: ${(s.chips||[]).join(' · ') || s.title}.</div>
+        </div>
+      </div>`;
+  } else if (s.type === 'ar') {
+    stage.innerHTML = `
+      <div class="slide-card">
+        <div class="badge-row"><span class="pill">🔗 ${s.mod}</span><span class="pill amber">CBSE 3-Step Algorithm</span></div>
+        <h2 class="slide-h">${s.title}</h2>
+        <div style="background:#f5f3ff;padding:0.9rem 1.1rem;border-radius:0.9rem;margin-bottom:0.7rem;"><strong>Assertion (A):</strong> ${s.assertion}</div>
+        <div style="background:#fef3c7;padding:0.9rem 1.1rem;border-radius:0.9rem;margin-bottom:0.9rem;"><strong>Reason (R):</strong> ${s.reason}</div>
+        <div class="reveal-box" onclick="this.classList.toggle('open')">
+          <strong style="color:#5b21b6;">🔗 Tap to Test "[A] BECAUSE [R]"</strong>
+          <div class="reveal-ans">${s.verdict}</div>
+        </div>
+      </div>`;
+  } else if (s.type === 'pyq') {
+    stage.innerHTML = `
+      <div class="slide-card">
+        <div class="badge-row"><span class="pill">📜 ${s.mod}</span><span class="pill teal">${s.pyqs.length} High-Frequency PYQs</span></div>
+        <h2 class="slide-h">${s.title}</h2>
+        <div style="display:grid;gap:0.7rem;max-height:52vh;overflow-y:auto;padding-right:4px;">
+          ${s.pyqs.map(p => `
+            <div class="reveal-box" style="margin-top:0;" onclick="this.classList.toggle('open')">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong style="color:#312e81;">${p.title}</strong>
+                <span class="pill amber">${p.badge || p.tag || 'Board PYQ'} ${p.marks ? '· ' + p.marks : ''}</span>
+              </div>
+              <div class="reveal-ans">${p.notes || p.detail || 'Review NCERT/GSEB marking scheme keywords.'}</div>
+            </div>`).join('')}
         </div>
       </div>`;
   } else if (s.type === 'ar') {
