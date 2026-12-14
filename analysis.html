@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GSEB Class 10 (2020–2025) 6-Year Paper &amp; Chapter Analysis — GujVerse</title>
+<meta name="theme-color" content="#0f172a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-2: #1e293b;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --cyan: #22d3ee;
+    --purple: #8b5cf6;
+    --emerald: #10b981;
+    --border: rgba(148, 163, 184, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: radial-gradient(circle at 10% 10%, #1e1b4b 0%, var(--bg) 55%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 30;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .dc { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: Georgia, serif; font-weight: 700; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+    text-decoration: none; cursor: pointer; transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+  .btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px; }
+  .hero { margin-bottom: 24px; }
+  .kicker { color: var(--gold); font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { font-family: 'Fredoka', sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 1rem; max-width: 780px; line-height: 1.55; }
+
+  .evo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 28px; }
+  .evo-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    border-top: 3px solid var(--purple);
+  }
+  .evo-card .yr { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--gold); margin-bottom: 4px; }
+  .evo-card .fmt { font-weight: 800; font-size: 0.88rem; color: var(--cyan); margin-bottom: 6px; }
+  .evo-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .dash-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+  .panel h2 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; margin-bottom: 14px; color: #e2e8f0; }
+
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .legend { width: 100%; display: grid; gap: 8px; }
+  .leg-item { display: flex; justify-content: space-between; font-size: 0.86rem; padding: 6px 10px; background: var(--card-2); border-radius: 8px; }
+
+  .bar-list { display: grid; gap: 10px; }
+  .bar-row {
+    background: var(--card-2); border-radius: 12px; padding: 10px 14px; cursor: pointer;
+    border: 1px solid transparent; transition: border-color .15s;
+  }
+  .bar-row:hover, .bar-row.selected { border-color: var(--gold); }
+  .bar-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; }
+  .track { height: 10px; background: rgba(15, 23, 42, 0.7); border-radius: 999px; overflow: hidden; position: relative; }
+  .fill-opt { height: 100%; background: rgba(139, 92, 246, 0.38); border-radius: 999px; position: relative; }
+  .fill-comp { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple)); border-radius: 999px; position: absolute; top: 0; left: 0; }
+
+  .detail-box {
+    margin-top: 18px; background: rgba(30, 41, 59, 0.7); border: 1px solid var(--gold);
+    border-radius: 14px; padding: 16px;
+  }
+  .detail-box h3 { font-family: 'Fredoka', sans-serif; color: var(--gold); margin-bottom: 6px; }
+  .detail-box p { font-size: 0.92rem; color: #e2e8f0; line-height: 1.55; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand">
+    <span class="dc">DC</span>
+    <div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:1.05rem;">GujVerse · 6-Year Board Analytics</div>
+      <div style="font-size:0.74rem;color:var(--muted);">GSEB Class 10 (2020–2025)</div>
+    </div>
+  </a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="blueprint.html" class="btn">2026 Blueprints</a>
+    <a href="smartboard.html?board=gseb&subj=sci-11&ch=1" class="btn">Smart Board</a>
+    <a href="index.html" class="btn">Home</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">GSEB SSC Board Archive · 2020–2025</div>
+    <h1>6-Year Paper &amp; Chapter Weightage Dashboard</h1>
+    <p class="sub">Visualizing how GSEB Class 10 blueprints evolved from 2020 to 2025—plus interactive chapter-wise Compulsory vs. With-Options charts and repeated board questions.</p>
+  </section>
+
+  <section class="evo-grid">
+    <div class="evo-card"><div class="yr">March 2020</div><div class="fmt">80M (20% Obj) + Internal OR</div><p>First NCERT-aligned year. 16 objective marks; Science 16 ch, Maths 15 ch.</p></div>
+    <div class="evo-card"><div class="yr">May 2021</div><div class="fmt">Mass Promotion (Repeater)</div><p>Regular March 2021 cancelled (COVID-19); 30% syllabus reduction for repeaters.</p></div>
+    <div class="evo-card"><div class="yr">2022 – 2023</div><div class="fmt">80M (20% Obj) + General Opt</div><p>Maths Standard (12) vs Basic (18) split; NCERT rationalized to 13 Sci / 14 Maths ch.</p></div>
+    <div class="evo-card" style="border-top-color:var(--gold);"><div class="yr">2024 – 2025</div><div class="fmt">80M (30% Obj) + 109M Opt</div><p>Section A expanded to 24×1M; Sec B (18M), C (18M), D (20M) with general options.</p></div>
+  </section>
+
+  <div class="tabs" id="subjTabs"></div>
+
+  <div class="dash-grid">
+    <div class="panel">
+      <h2>Section Weightage (80M)</h2>
+      <div class="donut-wrap" id="donutBox"></div>
+    </div>
+    <div class="panel">
+      <h2 id="chartTitle">Chapter-Wise Marks (Compulsory vs. With Options)</h2>
+      <div class="bar-list" id="barList"></div>
+      <div class="detail-box" id="detailBox"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  sci: {
+    name: 'Science (11)', subjId: 'sci-11',
+    sections: [
+      { label: 'Sec A (24×1M)', val: 24, color: '#22d3ee' },
+      { label: 'Sec B (9/13×2M)', val: 18, color: '#8b5cf6' },
+      { label: 'Sec C (6/9×3M)', val: 18, color: '#f59e0b' },
+      { label: 'Sec D (5/8×4M)', val: 20, color: '#10b981' }
+    ],
+    items: [
+      { ch: 1, title: 'Chemical Reactions & Equations', comp: 5, opt: 5, pyq: 'Balancing equations; Combination, Decomposition, Displacement & Redox; N2 in chips; Cu → CuO (2020, 2023, 2025).' },
+      { ch: 2, title: 'Acids, Bases & Salts', comp: 7, opt: 10, pyq: 'pH in daily life; Plaster of Paris (CaSO4·½H2O); Bleaching powder, Baking & Washing soda; Chlor-alkali process.' },
+      { ch: 3, title: 'Metals & Non-metals', comp: 7, opt: 10, pyq: 'Exceptions (Hg, Ga, Graphite); NaCl/MgCl2 electron-dot; Roasting vs Calcination; Thermite; Corrosion.' },
+      { ch: 4, title: 'Carbon & its Compounds', comp: 6, opt: 6, pyq: 'Catenation; functional groups; Ethanol vs Ethanoic acid; Esterification & Saponification; Micelles.' },
+      { ch: 5, title: 'Life Processes', comp: 8, opt: 14, pyq: 'Amoeba nutrition; Human Digestive System; Heart double circulation; Nephron diagram & urine formation.' },
+      { ch: 6, title: 'Control & Coordination', comp: 6, opt: 6, pyq: 'Neuron diagram; Reflex arc; Brain parts (Cerebrum, Cerebellum, Medulla); Plant tropisms; Hormones.' },
+      { ch: 7, title: 'How do Organisms Reproduce?', comp: 6, opt: 10, pyq: 'Binary fission, Budding, Regeneration; L.S. of Flower diagram; Pollination; Reproductive systems.' },
+      { ch: 8, title: 'Heredity', comp: 3, opt: 3, pyq: 'Mendel 3:1 & 9:3:3:1 ratios; Sex determination (XX vs XY — asked every year 2020–2025).' },
+      { ch: 9, title: 'Light – Reflection & Refraction', comp: 8, opt: 8, pyq: 'Ray diagrams (Concave Mirror & Convex Lens); Mirror/Lens formula & Power numericals.' },
+      { ch: 10, title: 'Human Eye & Colourful World', comp: 5, opt: 9, pyq: 'Myopia & Hypermetropia correction; Prism dispersion; Rainbow; Tyndall effect & blue sky.' },
+      { ch: 11, title: 'Electricity', comp: 8, opt: 10, pyq: 'Ohm’s Law & V-I graph; Series vs Parallel resistors; Joule’s heating (H = I²Rt); kWh bill numericals.' },
+      { ch: 12, title: 'Magnetic Effects of Current', comp: 5, opt: 8, pyq: 'Right-Hand Thumb Rule; Solenoid; Fleming’s Left-Hand Rule; Domestic circuit & Fuse.' },
+      { ch: 13, title: 'Our Environment', comp: 6, opt: 10, pyq: 'Food chain & 10% law; Biological magnification; Ozone depletion (CFCs, UNEP); Waste management.' }
+    ]
+  },
+  math: {
+    name: 'Maths: Standard (12) vs Basic (18)', subjId: 'math-std-012',
+    sections: [
+      { label: 'Sec A (24×1M)', val: 24, color: '#22d3ee' },
+      { label: 'Sec B (9/13×2M)', val: 18, color: '#8b5cf6' },
+      { label: 'Sec C (6/9×3M)', val: 18, color: '#f59e0b' },
+      { label: 'Sec D (5/8×4M)', val: 20, color: '#10b981' }
+    ],
+    items: [
+      { ch: 1, title: 'Real Numbers (Std 4/4 · Basic 2/2)', comp: 4, opt: 4, pyq: 'HCF×LCM = a×b; Proving √2, √3, √5 irrational (Std 2M/3M); Objective check (Basic 1M).' },
+      { ch: 3, title: 'Linear Equations (Std 8/12 · Basic 4/8)', comp: 8, opt: 12, pyq: 'Consistency (a1/a2, b1/b2); Substitution & Elimination; Age, fraction & taxi word problems.' },
+      { ch: 5, title: 'Arithmetic Progressions (Std 6/9 · Basic 8/13)', comp: 8, opt: 13, pyq: 'an = a+(n-1)d; Sn formula; Numbers divisible by 3 or 7; Finding AP from 2 terms.' },
+      { ch: 6, title: 'Triangles (Std 5/9 · Basic 4/8)', comp: 5, opt: 9, pyq: 'BPT / Thales Theorem 6.1 proof (guaranteed 4M in both Standard & Basic 2020–2025).' },
+      { ch: 10, title: 'Circles (Std 6/9 · Basic 5/8)', comp: 6, opt: 9, pyq: 'Theorem 10.1 & 10.2 proofs; Concentric chord 2√(R²-r²); AB+CD = AD+BC.' },
+      { ch: 12, title: 'Surface Areas & Volumes (Std 8/12 · Basic 6/6)', comp: 8, opt: 12, pyq: 'Combined solids (cone on hemisphere, cylinder with hemispherical ends, hollowed cavity).' },
+      { ch: 13, title: 'Statistics (Std 8/10 · Basic 14/16)', comp: 14, opt: 16, pyq: 'Z = 3M − 2x̄; Mean/Median/Mode; Finding missing frequencies (f1, f2) (4M).' },
+      { ch: 14, title: 'Probability (Std 6/8 · Basic 10/14)', comp: 10, opt: 14, pyq: 'Coins, dice, 52 playing cards (face card, red king), defective pens, 1/81 or 1/101.' }
+    ]
+  },
+  ss: {
+    name: 'Social Science (10)', subjId: 'ss-10',
+    sections: [
+      { label: 'Unit I: Heritage (Ch 1–7)', val: 25, color: '#f59e0b' },
+      { label: 'Unit II: Geography (Ch 8–14)', val: 25, color: '#10b981' },
+      { label: 'Unit III–IV: Eco & Social (Ch 15–23)', val: 30, color: '#8b5cf6' }
+    ],
+    items: [
+      { ch: 3, title: 'Sculpture & Architecture', comp: 4, opt: 7, pyq: 'Mohenjo-Daro town planning; Lothal & Dholavira; Sun Temple Modhera; Step-wells.' },
+      { ch: 5, title: 'Heritage of Science & Tech', comp: 4, opt: 8, pyq: 'Guaranteed 4M: Metallurgy, Nagarjuna, Charak/Sushruta, Aryabhatta, Vastu Shastra.' },
+      { ch: 8, title: 'Natural Resources', comp: 4, opt: 7, pyq: '8 types of Indian soils; Soil erosion & conservation + Q.54 Map marking.' },
+      { ch: 10, title: 'India: Agriculture', comp: 5, opt: 9, pyq: 'High-weightage 4M + Map: Farming types, Kharif/Rabi/Zaid, Paddy/Wheat/Cotton/Tea.' },
+      { ch: 17, title: 'Poverty & Unemployment', comp: 4, opt: 8, pyq: '4M: BPL, MANREGA, Gramodaya se Bharat Uday, Types of Unemployment & Brain Drain.' },
+      { ch: 20, title: 'Social Problems & Challenges', comp: 5, opt: 5, pyq: 'Zero-option 5M: Communalism, Casteism, Constitutional Articles (15, 17, 25, 29, 46), Terrorism.' }
+    ]
+  },
+  eng: {
+    name: 'English SL (16)', subjId: 'eng-006',
+    sections: [
+      { label: 'Part A: Main Reader', val: 23, color: '#22d3ee' },
+      { label: 'Blackbuck & Unseen', val: 17, color: '#8b5cf6' },
+      { label: 'Grammar & Indirect', val: 24, color: '#f59e0b' },
+      { label: 'Sec E: Guided Writing', val: 16, color: '#10b981' }
+    ],
+    items: [
+      { ch: 1, title: 'Main Reader (Prose 1–10 & Poems 1–4)', comp: 23, opt: 23, pyq: 'Tracks to Taj Nagar, Ram Singh-070, Arun Krishnamurthy, Helen Keller, My Song (Tagore), Pencil.' },
+      { ch: 2, title: 'Blackbuck & Unseen Passages', comp: 17, opt: 17, pyq: 'Blackbuck passage (5M) + Nearest meaning (3M) + Unseen (5M) + Non-verbal dialogue/ad (4M).' },
+      { ch: 3, title: 'Language Functions & Editing', comp: 15, opt: 15, pyq: 'Contrast (though/but), Condition (if/unless), Result (so...that), Error rectification (3M).' },
+      { ch: 4, title: 'Conjunctions, Do as Directed & Indirect', comp: 9, opt: 9, pyq: 'Guaranteed 3M Indirect Speech (3–4 line dialogue); Active↔Passive; Wh- questions.' },
+      { ch: 5, title: 'Guided Writing (Section E)', comp: 16, opt: 16, pyq: 'Essay (6M: Festival/Environment/Sports), Email OR Report (5M), Picture/Story (5M).' }
+    ]
+  }
+};
+
+let activeKey = 'sci', selIdx = 0;
+
+function renderTabs() {
+  document.getElementById('subjTabs').innerHTML = Object.keys(DATA).map(k =>
+    `<button class="btn ${k === activeKey ? 'active' : ''}" onclick="setSubj('${k}')">${DATA[k].name}</button>`
+  ).join('');
+}
+
+function setSubj(k) { activeKey = k; selIdx = 0; renderTabs(); renderCharts(); }
+
+function renderCharts() {
+  const d = DATA[activeKey];
+  // Donut SVG
+  const total = d.sections.reduce((a, b) => a + b.val, 0);
+  let offset = 0;
+  const r = 64, c = 2 * Math.PI * r;
+  const arcs = d.sections.map(s => {
+    const dash = (s.val / total) * c;
+    const el = `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)"/>`;
+    offset += dash;
+    return el;
+  }).join('');
+  document.getElementById('donutBox').innerHTML = `
+    <svg width="180" height="180" viewBox="0 0 180 180">
+      ${arcs}
+      <text x="90" y="86" text-anchor="middle" fill="#f8fafc" font-family="Fredoka" font-size="24" font-weight="700">${total}M</text>
+      <text x="90" y="106" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">COMPULSORY</text>
+    </svg>
+    <div class="legend">${d.sections.map(s => `<div class="leg-item"><span style="color:${s.color};font-weight:800;">● ${s.label}</span><strong>${s.val}M</strong></div>`).join('')}</div>`;
+
+  // Bars
+  const maxOpt = Math.max(...d.items.map(x => x.opt));
+  document.getElementById('barList').innerHTML = d.items.map((it, i) => `
+    <div class="bar-row ${i === selIdx ? 'selected' : ''}" onclick="selIdx=${i};renderCharts();">
+      <div class="bar-top"><span>Ch ${it.ch}: ${it.title}</span><span style="color:var(--gold);">${it.comp}M / ${it.opt}M</span></div>
+      <div class="track">
+        <div class="fill-opt" style="width:${(it.opt / maxOpt) * 100}%">
+          <div class="fill-comp" style="width:${(it.comp / it.opt) * 100}%"></div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const cur = d.items[selIdx];
+  document.getElementById('detailBox').innerHTML = `
+    <h3>Ch ${cur.ch}: ${cur.title} (${cur.comp}M Comp / ${cur.opt}M Opt)</h3>
+    <p><strong>2020–2025 Repeated Board Questions &amp; Diagrams:</strong> ${cur.pyq}</p>
+    <a class="btn active" href="smartboard.html?board=gseb&subj=${d.subjId}&ch=${cur.ch}">Open in Smart Board &rarr;</a>`;
+}
+
+renderTabs();
+renderCharts();
+</script>
+</body>
+</html>
