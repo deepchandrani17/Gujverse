@@ -128,7 +128,19 @@
     <div id="yrDetail" class="detail-box" style="display:none;margin-top:14px;"></div>
   </div>
 
-  <div class="tabs" id="subjTabs"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <div class="tabs" id="subjTabs" style="margin-bottom:0;"></div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <label for="yrSelect" style="font-size:0.85rem;font-weight:800;color:var(--gold);">Exam Year:</label>
+      <select id="yrSelect" style="background:var(--card-2);color:var(--ink);border:1.5px solid var(--border);padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer;">
+        <option value="all">All Years (2020–2025)</option>
+        <option value="2020">March 2020 (20% Obj)</option>
+        <option value="2021">May 2021 (30% Cut)</option>
+        <option value="2022">2022–2023 (Gen Opt)</option>
+        <option value="2024">2024–2025 (30% Obj)</option>
+      </select>
+    </div>
+  </div>
 
   <div class="dash-grid">
     <div class="panel">
@@ -264,23 +276,24 @@ renderTabs(); renderCharts(); }
 
 function renderCharts() {
   const d = DATA[activeKey];
-  // Donut SVG
-  const total = d.sections.reduce((a, b) => a + b.val, 0);
+  const yr = document.getElementById('yrSelect') ? document.getElementById('yrSelect').value : 'all';
+  const colors = ['#22d3ee','#8b5cf6','#f59e0b','#10b981','#ec4899','#3b82f6','#eab308','#14b8a6','#f97316','#a855f7','#06b6d4','#84cc16','#f43f5e'];
+  const total = d.items.reduce((a, b) => a + b.comp, 0);
   let offset = 0;
   const r = 64, c = 2 * Math.PI * r;
-  const arcs = d.sections.map(s => {
-    const dash = (s.val / total) * c;
-    const el = `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)"/>`;
+  const arcs = d.items.map((it, i) => {
+    const dash = (it.comp / total) * c;
+    const el = `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="26" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)"/>`;
     offset += dash;
     return el;
   }).join('');
   document.getElementById('donutBox').innerHTML = `
     <svg width="180" height="180" viewBox="0 0 180 180">
       ${arcs}
-      <text x="90" y="86" text-anchor="middle" fill="#f8fafc" font-family="Fredoka" font-size="24" font-weight="700">${total}M</text>
-      <text x="90" y="106" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">COMPULSORY</text>
+      <text x="90" y="86" text-anchor="middle" fill="#f8fafc" font-family="Fredoka" font-size="22" font-weight="700">${total}M</text>
+      <text x="90" y="106" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${yr === 'all' ? '2020–2025' : yr}</text>
     </svg>
-    <div class="legend">${d.sections.map(s => `<div class="leg-item"><span style="color:${s.color};font-weight:800;">● ${s.label}</span><strong>${s.val}M</strong></div>`).join('')}</div>`;
+    <div class="legend" style="max-height:240px;overflow-y:auto;">${d.items.map((it, i) => `<div class="leg-item"><span style="color:${colors[i % colors.length]};font-weight:800;">● Ch ${it.ch}: ${it.title.split('(')[0]}</span><strong>${it.comp}M</strong></div>`).join('')}</div>`;
 
   // Bars
   const maxOpt = Math.max(...d.items.map(x => x.opt));
@@ -310,7 +323,8 @@ const YEAR_COMPARE = [
 let selYr = -1;
 function renderYears() {
   document.getElementById('yrCompare').innerHTML = YEAR_COMPARE.map((y, i) => `
-    <div onclick="selYr=(selYr===${i}?-1:${i});renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12px;padding:12px 14px;border:1.5px solid ${selYr===i?'var(--gold)':'var(--border)'};">
+    <div onclick="selYr=(selYr===${i}?-1:${i});document.getElementById('yrSelect').onchange = () => renderCharts();
+renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12px;padding:12px 14px;border:1.5px solid ${selYr===i?'var(--gold)':'var(--border)'};">
       <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;">
         <span style="color:var(--gold);">${y.yr}</span>
         <span style="color:var(--cyan);font-size:0.8rem;">${y.optTotal}M Opt</span>
@@ -354,6 +368,7 @@ function renderMaster() {
     </tr>`).join('')}</tbody>`;
 }
 
+document.getElementById('yrSelect').onchange = () => renderCharts();
 renderYears();
 renderTabs();
 renderCharts();
