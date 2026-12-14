@@ -122,6 +122,11 @@
     <div class="evo-card" style="border-top-color:var(--gold);"><div class="yr">2024 – 2025</div><div class="fmt">80M (30% Obj) + 109M Opt</div><p>Section A expanded to 24×1M; Sec B (18M), C (18M), D (20M) with general options.</p></div>
   </section>
 
+  <div class="panel" style="margin-bottom:22px;">
+    <h2>Year-by-Year Comparative Data (2020–2025)</h2>
+    <div id="yrCompare" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;"></div>
+  </div>
+
   <div class="tabs" id="subjTabs"></div>
 
   <div class="dash-grid">
@@ -224,7 +229,27 @@ function renderTabs() {
   ).join('');
 }
 
-function setSubj(k) { activeKey = k; selIdx = 0; renderTabs(); renderCharts(); }
+function setSubj(k) { activeKey = k; selIdx = 0; const YEAR_COMPARE = [
+  { yr: 'March 2020', obj: 16, subj: 64, optTotal: 80, sciCh: 16, mathCh: 15, note: 'Internal OR choices' },
+  { yr: 'May 2021', obj: 16, subj: 64, optTotal: 80, sciCh: 11, mathCh: 11, note: 'Repeater only · 30% cut' },
+  { yr: '2022–2023', obj: 16, subj: 64, optTotal: 109, sciCh: 13, mathCh: 14, note: 'General options + Std/Basic' },
+  { yr: '2024–2025', obj: 24, subj: 56, optTotal: 109, sciCh: 13, mathCh: 14, note: '30% Obj (24×1M) + 109M' }
+];
+document.getElementById('yrCompare').innerHTML = YEAR_COMPARE.map(y => `
+  <div style="background:var(--card-2);border-radius:12px;padding:12px 14px;border:1px solid var(--border);">
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;">
+      <span style="color:var(--gold);">${y.yr}</span>
+      <span style="color:var(--cyan);font-size:0.8rem;">${y.optTotal}M Opt</span>
+    </div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Objective: <strong>${y.obj}M</strong> · Subjective: <strong>${y.subj}M</strong></div>
+    <div style="height:10px;background:#0f172a;border-radius:999px;overflow:hidden;display:flex;margin-bottom:6px;">
+      <div style="width:${(y.obj/80)*100}%;background:var(--cyan);"></div>
+      <div style="width:${(y.subj/80)*100}%;background:var(--purple);"></div>
+    </div>
+    <div style="font-size:0.76rem;color:var(--muted);">Sci: ${y.sciCh} ch · Math: ${y.mathCh} ch · ${y.note}</div>
+  </div>`).join('');
+
+renderTabs(); renderCharts(); }
 
 function renderCharts() {
   const d = DATA[activeKey];
@@ -264,6 +289,26 @@ function renderCharts() {
     <p><strong>2020–2025 Repeated Board Questions &amp; Diagrams:</strong> ${cur.pyq}</p>
     <a class="btn active" href="smartboard.html?board=gseb&subj=${d.subjId}&ch=${cur.ch}">Open in Smart Board &rarr;</a>`;
 }
+
+const YEAR_COMPARE = [
+  { yr: 'March 2020', obj: 16, subj: 64, optTotal: 80, sciCh: 16, mathCh: 15, note: 'Internal OR choices' },
+  { yr: 'May 2021', obj: 16, subj: 64, optTotal: 80, sciCh: 11, mathCh: 11, note: 'Repeater only · 30% cut' },
+  { yr: '2022–2023', obj: 16, subj: 64, optTotal: 109, sciCh: 13, mathCh: 14, note: 'General options + Std/Basic' },
+  { yr: '2024–2025', obj: 24, subj: 56, optTotal: 109, sciCh: 13, mathCh: 14, note: '30% Obj (24×1M) + 109M' }
+];
+document.getElementById('yrCompare').innerHTML = YEAR_COMPARE.map(y => `
+  <div style="background:var(--card-2);border-radius:12px;padding:12px 14px;border:1px solid var(--border);">
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;">
+      <span style="color:var(--gold);">${y.yr}</span>
+      <span style="color:var(--cyan);font-size:0.8rem;">${y.optTotal}M Opt</span>
+    </div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Objective: <strong>${y.obj}M</strong> · Subjective: <strong>${y.subj}M</strong></div>
+    <div style="height:10px;background:#0f172a;border-radius:999px;overflow:hidden;display:flex;margin-bottom:6px;">
+      <div style="width:${(y.obj/80)*100}%;background:var(--cyan);"></div>
+      <div style="width:${(y.subj/80)*100}%;background:var(--purple);"></div>
+    </div>
+    <div style="font-size:0.76rem;color:var(--muted);">Sci: ${y.sciCh} ch · Math: ${y.mathCh} ch · ${y.note}</div>
+  </div>`).join('');
 
 renderTabs();
 renderCharts();
