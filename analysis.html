@@ -378,8 +378,7 @@ const YEAR_COMPARE = [
 function renderYears() {
   const yrs = activeBoard === 'cbse' ? CBSE_YEARS : YEAR_COMPARE;
   document.getElementById('yrCompare').innerHTML = yrs.map((y, i) => `
-    <div onclick="selYr=(selYr===${i}?-1:${i});document.getElementById('yrSelect').onchange = () => renderCharts();
-renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12px;padding:12px 14px;border:1.5px solid ${selYr===i?'var(--gold)':'var(--border)'};">
+    <div onclick="selYr=(selYr===${i}?-1:${i});renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12px;padding:12px 14px;border:1.5px solid ${selYr===i?'var(--gold)':'var(--border)'};">
       <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;">
         <span style="color:var(--gold);">${y.yr}</span>
         <span style="color:var(--cyan);font-size:0.8rem;">${y.optTotal}M Opt</span>
