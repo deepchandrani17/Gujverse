@@ -302,7 +302,7 @@ const CBSE_YEARS = [
   { yr: '2024–2026', obj: 40, subj: 40, optTotal: 96, sciCh: 13, mathCh: 14, note: '50% Competency (40M)', detail: '50% Competency-Based (Case-Study, Assertion-Reasoning, Scenario MCQs) + 20% MCQ + 30% Short/Long.' }
 ];
 
-let activeBoard = 'gseb', activeKey = 'sci', selIdx = 0;
+let activeBoard = 'gseb', activeKey = 'sci', selIdx = 0, selYr = -1;
 
 function curDataset() { return activeBoard === 'cbse' ? CBSE_DATA : DATA; }
 function setBoard(b) {
@@ -395,7 +395,6 @@ const YEAR_COMPARE = [
   { yr: '2022–2023', obj: 16, subj: 64, optTotal: 109, sciCh: 13, mathCh: 14, note: 'General options + Std/Basic', detail: 'Introduced Mathematics Standard (12) vs. Basic (18) split in 2022 and general options in Sec B (9/12), C (6/9), D (5/8). Rationalized NCERT deletion implemented in 2023–24.' },
   { yr: '2024–2025', obj: 24, subj: 56, optTotal: 109, sciCh: 13, mathCh: 14, note: '30% Obj (24×1M) + 109M', detail: 'Section A expanded from 16 to 24 marks (6 MCQs, 6 Blanks, 4 True/False, 4 One-line, 4 Match Pairs). Sections B (18M), C (18M), and D (20M) retained general options.' }
 ];
-let selYr = -1;
 function renderYears() {
   const yrs = activeBoard === 'cbse' ? CBSE_YEARS : YEAR_COMPARE;
   document.getElementById('yrCompare').innerHTML = yrs.map((y, i) => `
