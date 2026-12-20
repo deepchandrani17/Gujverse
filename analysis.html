@@ -128,19 +128,23 @@
     <div id="yrDetail" class="detail-box" style="display:none;margin-top:14px;"></div>
   </div>
 
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
-    <div class="tabs" id="subjTabs" style="margin-bottom:0;"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+    <div style="display:flex;gap:8px;" id="boardTabs">
+      <button class="btn active" id="bGseb" onclick="setBoard('gseb')">GSEB Class 10</button>
+      <button class="btn" id="bCbse" onclick="setBoard('cbse')">CBSE Class 10</button>
+    </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <label for="yrSelect" style="font-size:0.85rem;font-weight:800;color:var(--gold);">Exam Year:</label>
       <select id="yrSelect" style="background:var(--card-2);color:var(--ink);border:1.5px solid var(--border);padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer;">
-        <option value="all">All Years (2020–2025)</option>
-        <option value="2020">March 2020 (20% Obj)</option>
-        <option value="2021">May 2021 (30% Cut)</option>
-        <option value="2022">2022–2023 (Gen Opt)</option>
-        <option value="2024">2024–2025 (30% Obj)</option>
+        <option value="all">All Years (2020–2026)</option>
+        <option value="2020">2020–2021</option>
+        <option value="2021">2021–2022</option>
+        <option value="2022">2022–2023</option>
+        <option value="2024">2024–2026</option>
       </select>
     </div>
   </div>
+  <div class="tabs" id="subjTabs"></div>
 
   <div class="dash-grid">
     <div class="panel">
@@ -244,11 +248,76 @@ const DATA = {
   }
 };
 
-let activeKey = 'sci', selIdx = 0;
+const CBSE_DATA = {
+  csci: {
+    name: 'CBSE Science (086)', subjId: 'cbse-sci-086',
+    items: [
+      { ch: 1, title: 'Chemical Reactions & Equations', comp: 5, opt: 6, pyq: 'Assertion-Reasoning on Redox & Cu → CuO; Balancing equations; Photolytic decomposition.' },
+      { ch: 2, title: 'Acids, Bases & Salts', comp: 6, opt: 8, pyq: 'Case-Study on pH scale; Chlor-alkali process; Plaster of Paris & Baking Soda.' },
+      { ch: 3, title: 'Metals & Non-metals', comp: 6, opt: 8, pyq: 'Ionic bond electron-dot; Roasting vs Calcination; Thermite reaction.' },
+      { ch: 4, title: 'Carbon & its Compounds', comp: 6, opt: 7, pyq: 'Esterification & Saponification; Functional groups; Micelle formation.' },
+      { ch: 5, title: 'Life Processes', comp: 9, opt: 12, pyq: 'Human Heart double circulation; Nephron diagram; Stomata & Photosynthesis.' },
+      { ch: 9, title: 'Light – Reflection & Refraction', comp: 8, opt: 10, pyq: 'Ray diagrams (Concave Mirror & Convex Lens); Mirror/Lens formula & Power numericals.' },
+      { ch: 11, title: 'Electricity', comp: 8, opt: 10, pyq: 'Ohm’s Law V-I graph; Series/Parallel circuits; Joule’s heating & kWh numericals.' },
+      { ch: 13, title: 'Our Environment', comp: 5, opt: 6, pyq: '10% Energy Law; Biological magnification; Ozone depletion.' }
+    ]
+  },
+  cmath: {
+    name: 'CBSE Maths (041/241)', subjId: 'cbse-math-041',
+    items: [
+      { ch: 1, title: 'Real Numbers', comp: 6, opt: 7, pyq: 'Prove √2, √3, √5 irrational (3M); HCF × LCM = a × b.' },
+      { ch: 4, title: 'Quadratic Equations', comp: 6, opt: 8, pyq: 'Discriminant D = b²-4ac; Train speed & consecutive integer word problems.' },
+      { ch: 6, title: 'Triangles', comp: 8, opt: 10, pyq: 'BPT / Thales Theorem proof + Rider (5M).' },
+      { ch: 8, title: 'Introduction to Trigonometry', comp: 7, opt: 9, pyq: 'Proving identities (sin²θ+cos²θ=1); Standard angle values.' },
+      { ch: 10, title: 'Circles', comp: 7, opt: 8, pyq: 'Theorem 10.1 & 10.2 proofs; Concentric circle chord.' },
+      { ch: 12, title: 'Surface Areas & Volumes', comp: 6, opt: 8, pyq: 'Combined solids (cone on hemisphere, hollowed cylinder).' },
+      { ch: 13, title: 'Statistics', comp: 7, opt: 8, pyq: 'Median/Mode with missing frequencies (f1, f2) (5M).' }
+    ]
+  },
+  css: {
+    name: 'CBSE Social Science (087)', subjId: 'cbse-ss-087',
+    items: [
+      { ch: 1, title: 'History: India & Contemporary World II', comp: 20, opt: 24, pyq: 'Nationalism in Europe & India; Non-Cooperation & Civil Disobedience + 2M Map.' },
+      { ch: 2, title: 'Geography: Contemporary India II', comp: 20, opt: 24, pyq: 'Soils, Agriculture, Manufacturing Industries + 3M Map.' },
+      { ch: 3, title: 'Civics: Democratic Politics II', comp: 20, opt: 24, pyq: 'Power Sharing, Federalism (3 Lists), Political Parties.' },
+      { ch: 4, title: 'Economics: Economic Development', comp: 20, opt: 24, pyq: 'HDI, Formal vs Informal Credit (RBI/SHGs), Globalisation (MNCs/WTO).' }
+    ]
+  },
+  ceng: {
+    name: 'CBSE English (184)', subjId: 'cbse-eng-184',
+    items: [
+      { ch: 1, title: 'Sec A: Discursive & Case-Based Reading', comp: 20, opt: 20, pyq: 'Inference, tone, and visual data interpretation.' },
+      { ch: 2, title: 'Sec B: Grammar (Tenses, Modals, Reported)', comp: 10, opt: 12, pyq: 'Error-correction & dialogue reported speech.' },
+      { ch: 3, title: 'Sec B: Formal Letter & Analytical Para', comp: 10, opt: 16, pyq: 'Analytical Paragraph from chart/table (100–120 words).' },
+      { ch: 4, title: 'Sec C: First Flight Prose & Poetry', comp: 28, opt: 34, pyq: 'RTC extracts + 6M value-based comparison questions.' },
+      { ch: 5, title: 'Sec C: Footprints Without Feet', comp: 12, opt: 15, pyq: 'Character transformation (Hari Singh, Bholi) & irony.' }
+    ]
+  }
+};
+
+const CBSE_YEARS = [
+  { yr: '2020–2021', obj: 16, subj: 64, optTotal: 80, sciCh: 16, mathCh: 15, note: '20% Obj + Case-Study intro', detail: '80M Theory + 20M Internal. Introduced Case-Based questions.' },
+  { yr: '2021–2022', obj: 40, subj: 40, optTotal: 80, sciCh: 14, mathCh: 14, note: 'Term 1 (MCQ) + Term 2 (Subj)', detail: 'Split into Term 1 (40M MCQ) and Term 2 (40M Subjective) due to COVID-19.' },
+  { yr: '2022–2023', obj: 32, subj: 48, optTotal: 96, sciCh: 13, mathCh: 14, note: '40% Competency-Based', detail: 'Returned to single 80M annual board exam with 40% Competency-Based questions.' },
+  { yr: '2024–2026', obj: 40, subj: 40, optTotal: 96, sciCh: 13, mathCh: 14, note: '50% Competency (40M)', detail: '50% Competency-Based (Case-Study, Assertion-Reasoning, Scenario MCQs) + 20% MCQ + 30% Short/Long.' }
+];
+
+let activeBoard = 'gseb', activeKey = 'sci', selIdx = 0;
+
+function curDataset() { return activeBoard === 'cbse' ? CBSE_DATA : DATA; }
+function setBoard(b) {
+  activeBoard = b;
+  activeKey = Object.keys(curDataset())[0];
+  selIdx = 0; selYr = -1;
+  document.getElementById('bGseb').classList.toggle('active', b === 'gseb');
+  document.getElementById('bCbse').classList.toggle('active', b === 'cbse');
+  renderYears(); renderTabs(); renderCharts(); renderMaster();
+}
 
 function renderTabs() {
-  document.getElementById('subjTabs').innerHTML = Object.keys(DATA).map(k =>
-    `<button class="btn ${k === activeKey ? 'active' : ''}" onclick="setSubj('${k}')">${DATA[k].name}</button>`
+  const ds = curDataset();
+  document.getElementById('subjTabs').innerHTML = Object.keys(ds).map(k =>
+    `<button class="btn ${k === activeKey ? 'active' : ''}" onclick="setSubj('${k}')">${ds[k].name}</button>`
   ).join('');
 }
 
@@ -275,7 +344,7 @@ document.getElementById('yrCompare').innerHTML = YEAR_COMPARE.map(y => `
 renderTabs(); renderCharts(); }
 
 function renderCharts() {
-  const d = DATA[activeKey];
+  const d = curDataset()[activeKey];
   const yr = document.getElementById('yrSelect') ? document.getElementById('yrSelect').value : 'all';
   const colors = ['#22d3ee','#8b5cf6','#f59e0b','#10b981','#ec4899','#3b82f6','#eab308','#14b8a6','#f97316','#a855f7','#06b6d4','#84cc16','#f43f5e'];
   const total = d.items.reduce((a, b) => a + b.comp, 0);
@@ -311,7 +380,7 @@ function renderCharts() {
   document.getElementById('detailBox').innerHTML = `
     <h3>Ch ${cur.ch}: ${cur.title} (${cur.comp}M Comp / ${cur.opt}M Opt)</h3>
     <p><strong>2020–2025 Repeated Board Questions &amp; Diagrams:</strong> ${cur.pyq}</p>
-    <a class="btn active" href="smartboard.html?board=gseb&subj=${d.subjId}&ch=${cur.ch}">Open in Smart Board &rarr;</a>`;
+    <a class="btn active" href="smartboard.html?board=${activeBoard}&subj=${d.subjId}&ch=${cur.ch}">Open in Smart Board &rarr;</a>`;
 }
 
 const YEAR_COMPARE = [
@@ -322,7 +391,8 @@ const YEAR_COMPARE = [
 ];
 let selYr = -1;
 function renderYears() {
-  document.getElementById('yrCompare').innerHTML = YEAR_COMPARE.map((y, i) => `
+  const yrs = activeBoard === 'cbse' ? CBSE_YEARS : YEAR_COMPARE;
+  document.getElementById('yrCompare').innerHTML = yrs.map((y, i) => `
     <div onclick="selYr=(selYr===${i}?-1:${i});document.getElementById('yrSelect').onchange = () => renderCharts();
 renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12px;padding:12px 14px;border:1.5px solid ${selYr===i?'var(--gold)':'var(--border)'};">
       <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;">
@@ -337,8 +407,9 @@ renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12p
       <div style="font-size:0.76rem;color:var(--muted);">Sci: ${y.sciCh} ch · Math: ${y.mathCh} ch · ${y.note}</div>
     </div>`).join('');
   const yd = document.getElementById('yrDetail');
+  const yrs = activeBoard === 'cbse' ? CBSE_YEARS : YEAR_COMPARE;
   if (selYr >= 0) {
-    const y = YEAR_COMPARE[selYr];
+    const y = yrs[selYr];
     yd.style.display = 'block';
     yd.innerHTML = `<h3>${y.yr} — Blueprint &amp; Syllabus Breakdown</h3><p>${y.detail}</p>`;
   } else { yd.style.display = 'none'; }
@@ -346,13 +417,15 @@ renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12p
 
 let masterFilter = 'all';
 function renderMaster() {
-  const keys = Object.keys(DATA);
+  const ds = curDataset();
+  const keys = Object.keys(ds);
+  if (masterFilter !== 'all' && !ds[masterFilter]) masterFilter = 'all';
   document.getElementById('masterFilters').innerHTML =
     `<button class="btn ${masterFilter==='all'?'active':''}" onclick="masterFilter='all';renderMaster();">All Subjects</button>` +
-    keys.map(k => `<button class="btn ${masterFilter===k?'active':''}" onclick="masterFilter='${k}';renderMaster();">${DATA[k].name}</button>`).join('');
+    keys.map(k => `<button class="btn ${masterFilter===k?'active':''}" onclick="masterFilter='${k}';renderMaster();">${ds[k].name}</button>`).join('');
   const rows = [];
   keys.filter(k => masterFilter === 'all' || masterFilter === k).forEach(k => {
-    DATA[k].items.forEach(it => rows.push({ subj: DATA[k].name, ...it, subjId: DATA[k].subjId }));
+    ds[k].items.forEach(it => rows.push({ subj: ds[k].name, ...it, subjId: ds[k].subjId }));
   });
   document.getElementById('masterTable').innerHTML = `
     <thead><tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--gold);">
