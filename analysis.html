@@ -311,6 +311,12 @@ function setBoard(b) {
   selIdx = 0; selYr = -1;
   document.getElementById('bGseb').classList.toggle('active', b === 'gseb');
   document.getElementById('bCbse').classList.toggle('active', b === 'cbse');
+  const yrSel = document.getElementById('yrSelect');
+  if (yrSel) {
+    yrSel.innerHTML = b === 'cbse'
+      ? '<option value="all">All Years (2020–2026)</option><option value="2020">2020–2021</option><option value="2021">2021–2022</option><option value="2022">2022–2023</option><option value="2024">2024–2026</option>'
+      : '<option value="all">All Years (2020–2025)</option><option value="2020">March 2020 (20% Obj)</option><option value="2021">May 2021 (30% Cut)</option><option value="2022">2022–2023 (Gen Opt)</option><option value="2024">2024–2025 (30% Obj)</option>';
+  }
   renderYears(); renderTabs(); renderCharts(); renderMaster();
 }
 
