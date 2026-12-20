@@ -327,7 +327,8 @@ function renderTabs() {
   ).join('');
 }
 
-function setSubj(k) { activeKey = k; selIdx = 0; const YEAR_COMPARE = [
+function setSubj(k) { activeKey = k; selIdx = 0; renderTabs(); renderCharts(); }
+const YEAR_COMPARE = [
   { yr: 'March 2020', obj: 16, subj: 64, optTotal: 80, sciCh: 16, mathCh: 15, note: 'Internal OR choices' },
   { yr: 'May 2021', obj: 16, subj: 64, optTotal: 80, sciCh: 11, mathCh: 11, note: 'Repeater only · 30% cut' },
   { yr: '2022–2023', obj: 16, subj: 64, optTotal: 109, sciCh: 13, mathCh: 14, note: 'General options + Std/Basic' },
