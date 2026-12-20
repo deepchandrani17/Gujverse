@@ -327,7 +327,7 @@ function renderTabs() {
   ).join('');
 }
 
-function setSubj(k) { activeKey = k; selIdx = 0; renderTabs(); renderCharts(); }
+function setSubj(k) { activeKey = k; selIdx = 0; renderTabs(); renderCharts();
 const YEAR_COMPARE = [
   { yr: 'March 2020', obj: 16, subj: 64, optTotal: 80, sciCh: 16, mathCh: 15, note: 'Internal OR choices' },
   { yr: 'May 2021', obj: 16, subj: 64, optTotal: 80, sciCh: 11, mathCh: 11, note: 'Repeater only · 30% cut' },
@@ -348,7 +348,7 @@ document.getElementById('yrCompare').innerHTML = YEAR_COMPARE.map(y => `
     <div style="font-size:0.76rem;color:var(--muted);">Sci: ${y.sciCh} ch · Math: ${y.mathCh} ch · ${y.note}</div>
   </div>`).join('');
 
-renderTabs(); renderCharts(); }
+renderTabs(); renderCharts();
 
 function renderCharts() {
   const d = curDataset()[activeKey];
