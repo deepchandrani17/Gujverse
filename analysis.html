@@ -392,7 +392,6 @@ renderYears();" style="cursor:pointer;background:var(--card-2);border-radius:12p
       <div style="font-size:0.76rem;color:var(--muted);">Sci: ${y.sciCh} ch · Math: ${y.mathCh} ch · ${y.note}</div>
     </div>`).join('');
   const yd = document.getElementById('yrDetail');
-  const yrs = activeBoard === 'cbse' ? CBSE_YEARS : YEAR_COMPARE;
   if (selYr >= 0) {
     const y = yrs[selYr];
     yd.style.display = 'block';
