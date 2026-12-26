@@ -129,6 +129,7 @@
     </div>
   </div>
   <div class="h-right">
+    <select id="chPicker" class="h-btn" style="background:#123328;color:#fff;" aria-label="Select Civics Chapter"></select>
     <button class="h-btn" id="timerBtn">⏱ 40:00</button>
     <button class="h-btn" id="fsBtn">⛶ Full Screen</button>
     <button class="h-btn amber" id="cueBtn">Teacher Cue (C)</button>
@@ -161,6 +162,58 @@
 </footer>
 
 <script>
+const CHAPTERS = [
+  {
+    ch: 1, name: 'Ch 1: Power-Sharing',
+    topics: [
+      { id: 'T1', name: 'T1 · Belgium vs Sri Lanka', phases: [
+        { name: '1. Hook', title: 'The Classroom Seat Split', kicker: 'Why Share Power?', body: 'When a majority ignores a minority, conflict erupts. Compare Belgium’s accommodation (59% Dutch, 40% French) with Sri Lanka’s Majoritarianism (1956 Sinhala Only Act).', sim: 'default', cue: { action: 'Compare Belgium vs Sri Lanka.', say: 'Why did Belgium stay united while Sri Lanka faced civil war?', board: 'Accommodation vs Majoritarianism' } },
+        { name: '2. Connect', title: 'Prudential vs Moral Reasons', kicker: 'Core Concepts', body: 'Prudential reasons reduce conflict and ensure stability; Moral reasons say power sharing is the very spirit of democracy.', sim: 'default', cue: { action: 'Highlight Prudential = Outcome, Moral = Spirit.', say: 'Both are tested in 3M CBSE questions.', board: 'Prudential (Stability) · Moral (Spirit)' } },
+        { name: '3. Activity', title: 'Forms of Power Sharing', kicker: '4 Pillars', body: '1. Horizontal (Legislature, Executive, Judiciary) · 2. Vertical (Union, State, Local) · 3. Social Groups · 4. Coalition/Parties.', sim: 'default', cue: { action: 'Draw the Horizontal vs Vertical cross.', say: 'Horizontal = Checks & Balances!', board: 'Horizontal = Checks · Vertical = Tiers' } },
+        { name: '4. Wow', title: 'Brussels Special Model', kicker: 'Capital Solution', body: 'In Brussels, French-speakers are 80% yet accepted equal representation because Dutch-speakers did the same at the Centre.', sim: 'default', cue: { action: 'Show mutual compromise.', say: 'Trust requires give-and-take.', board: 'Brussels: 50–50 Equal Ministers' } },
+        { name: '5. Assess', title: 'Power-Sharing Board Check', kicker: 'PYQ Lock', body: 'Practice: "Why is horizontal distribution of power called a system of checks and balances?"', sim: 'default', cue: { action: 'Ask 1 student to answer in 3 points.', say: 'No organ can exercise unlimited power.', board: '3M: Checks & Balances' } }
+      ]}
+    ]
+  },
+  {
+    ch: 2, name: 'Ch 2: Federalism',
+    topics: [
+      { id: 'T1', name: 'T1 · 3 Lists & Decentralisation', phases: [
+        { name: '1. Hook', title: 'Who Runs What?', kicker: 'Union, State & Concurrent', body: 'Defence & Banking belong to the Union List; Police & Agriculture to the State List; Education & Forests to the Concurrent List.', sim: 'default', cue: { action: 'Quiz students on 3 subjects.', say: 'What if Union & State laws clash on Concurrent List? Union prevails!', board: 'Union (100) · State (61) · Concurrent (52)' } },
+        { name: '2. Connect', title: 'Coming Together vs Holding Together', kicker: '2 Routes', body: 'USA, Switzerland, Australia = Coming Together (equal state power). India, Spain, Belgium = Holding Together (strong Centre).', sim: 'default', cue: { action: 'Contrast USA vs India.', say: 'India is a Holding Together federation.', board: 'Coming Together (USA) vs Holding Together (India)' } },
+        { name: '3. Activity', title: '1992 Decentralisation', kicker: '3rd Tier (Local)', body: 'The 73rd & 74th Amendments made regular local elections mandatory, reserved 1/3rd seats for women, and created State Election Commissions.', sim: 'default', cue: { action: 'List 5 features of 1992 Amendment.', say: 'Guaranteed 5M CBSE question!', board: '1992: 1/3rd Women + SEC + Mandatory Polls' } },
+        { name: '4. Wow', title: 'Linguistic States & Language Policy', kicker: 'Unity in Diversity', body: 'Creating states by language strengthened India’s unity. Hindi is an official language (not national), alongside 22 Scheduled Languages.', sim: 'default', cue: { action: 'Clarify Official vs National.', say: '22 Scheduled Languages in the 8th Schedule.', board: '22 Scheduled Languages · No National Language' } },
+        { name: '5. Assess', title: 'Federalism Board Check', kicker: 'PYQ Lock', body: 'Practice: "Explain any five key features of Federalism in India."', sim: 'default', cue: { action: 'Check 5-point structure.', say: '2+ tiers, separate jurisdiction, Constitution, Supreme Court, financial autonomy.', board: '5M: Features of Federalism' } }
+      ]}
+    ]
+  },
+  {
+    ch: 3, name: 'Ch 3: Gender, Religion & Caste',
+    topics: [
+      { id: 'T1', name: 'T1 · Social Divisions in Politics', phases: [
+        { name: '1. Hook', title: 'Unpaid Work & Representation', kicker: 'Gender Division', body: 'Women’s literacy & political representation (Nari Shakti Vandan Adhiniyam, 33% reservation) address the sexual division of labour.', sim: 'default', cue: { action: 'Discuss 33% reservation.', say: 'Equal Remuneration Act (1976) mandates equal pay.', board: 'Feminist Movements · Equal Pay · 33% Quota' } },
+        { name: '2. Connect', title: 'Secularism vs Communalism', kicker: 'Religion & Politics', body: 'India is a Secular State: no official religion, freedom to profess/practice/propagate (Art 25), and no discrimination.', sim: 'default', cue: { action: 'Contrast Secularism vs Communalism.', say: 'Communalism treats religion as the basis of a nation.', board: 'Secular State = No Official Religion' } },
+        { name: '3. Activity', title: 'Caste in Politics & Politics in Caste', kicker: 'Two-Way Street', body: 'Parties consider caste composition, but voters also judge performance—no constituency has a single-caste majority.', sim: 'default', cue: { action: 'Show both sides.', say: 'Caste alone cannot win elections.', board: 'Caste in Politics ↔ Politics in Caste' } },
+        { name: '4. Wow', title: 'Constitutional Safeguards', kicker: 'Equality', body: 'Articles 15 & 17 abolish untouchability and discrimination, while Panchayati Raj reserves 1/3rd seats for women.', sim: 'default', cue: { action: 'Connect to Art 15 & 17.', say: 'Untouchability is a punishable offence.', board: 'Art 15 & 17 · Equal Rights' } },
+        { name: '5. Assess', title: 'Chapter 3 Board Check', kicker: 'PYQ Lock', body: 'Practice: "Mention any three constitutional provisions that make India a secular state."', sim: 'default', cue: { action: 'Check 3 clear points.', say: 'No state religion, freedom of religion, no discrimination.', board: '3M: Secular State Provisions' } }
+      ]}
+    ]
+  },
+  { ch: 4, name: 'Ch 4: Political Parties', topics: null },
+  {
+    ch: 5, name: 'Ch 5: Outcomes of Democracy',
+    topics: [
+      { id: 'T1', name: 'T1 · Accountability, Growth & Dignity', phases: [
+        { name: '1. Hook', title: 'Why Democracy Feels Slow', kicker: 'Accountable Government', body: 'Democracies take longer to decide because they follow procedures and debate—making decisions more acceptable and transparent (RTI).', sim: 'default', cue: { action: 'Ask: Speed vs Legitimacy?', say: 'Slow deliberation prevents bad, arbitrary laws.', board: 'Accountable · Responsive · Legitimate' } },
+        { name: '2. Connect', title: 'Economic Growth & Inequality', kicker: 'Real Record', body: 'Dictatorships have slightly higher average growth, but democracies ensure dignity, rights, and peaceful conflict resolution.', sim: 'default', cue: { action: 'Compare growth vs dignity.', say: 'Democracies have not eliminated economic inequality, but they give everyone equal political voice.', board: 'Political Equality ≠ Economic Equality' } },
+        { name: '3. Activity', title: 'Accommodation of Social Diversity', kicker: '2 Conditions', body: '1. Majority must work with the minority. 2. Majority rule must not become rule by a majority community (religion/race).', sim: 'default', cue: { action: 'Highlight the 2 conditions.', say: 'Every citizen must have a chance of being in the majority at some point.', board: '2 Conditions for Diversity' } },
+        { name: '4. Wow', title: 'Dignity & Freedom of Citizens', kicker: 'The Greatest Outcome', body: 'Democracy transforms subjects into citizens—empowering women and disadvantaged castes to demand equal respect.', sim: 'default', cue: { action: 'Read the dignity statement.', say: 'Most societies were male-dominated; democracy gave legal backing to equality.', board: 'Subjects → Citizens with Dignity' } },
+        { name: '5. Assess', title: 'Outcomes Board Check', kicker: 'PYQ Lock', body: 'Practice: "How does democracy produce an accountable, responsive and legitimate government?"', sim: 'default', cue: { action: 'Check 5M structure.', say: 'Elections, RTI, transparency, public debate, and people’s own government.', board: '5M: Accountable + Responsive + Legitimate' } }
+      ]}
+    ]
+  }
+];
+let curCh = 4;
 const TOPICS = [
   {
     id: 'T1', name: 'T1 · Why Parties? How Many?',
@@ -226,9 +279,21 @@ const TOPICS = [
 
 let tIdx = 0, pIdx = 0, kitchenCount = 0, seats = 240, blocSeats = 196, rigged = false, timerSec = 2400, timerInt = null;
 
+function activeTopics() {
+  const chObj = CHAPTERS.find(c => c.ch === curCh);
+  return (chObj && chObj.topics) ? chObj.topics : TOPICS;
+}
+
 function render() {
-  const t = TOPICS[tIdx], p = t.phases[pIdx];
-  document.getElementById('topicTabs').innerHTML = TOPICS.map((tp, i) =>
+  const curList = activeTopics();
+  if (tIdx >= curList.length) tIdx = 0;
+  const t = curList[tIdx], p = t.phases[pIdx];
+  const chSel = document.getElementById('chPicker');
+  if (chSel && !chSel.options.length) {
+    chSel.innerHTML = CHAPTERS.map(c => `<option value="${c.ch}" ${c.ch===curCh?'selected':''}>${c.name}</option>`).join('');
+    chSel.onchange = () => { curCh = Number(chSel.value); tIdx = 0; pIdx = 0; render(); };
+  }
+  document.getElementById('topicTabs').innerHTML = curList.map((tp, i) =>
     `<button class="t-tab ${i===tIdx?'active':''}" onclick="tIdx=${i};pIdx=0;render();">${tp.name}</button>`
   ).join('');
   document.getElementById('phasePills').innerHTML = t.phases.map((ph, i) =>
