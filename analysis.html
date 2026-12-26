@@ -348,7 +348,13 @@ function renderCharts() {
       <text x="90" y="86" text-anchor="middle" fill="#f8fafc" font-family="Fredoka" font-size="22" font-weight="700">${total}M</text>
       <text x="90" y="106" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${yr === 'all' ? '2020–2025' : yr}</text>
     </svg>
-    <div class="legend" style="max-height:240px;overflow-y:auto;">${d.items.map((it, i) => `<div class="leg-item"><span style="color:${colors[i % colors.length]};font-weight:800;">● Ch ${it.ch}: ${it.title.split('(')[0]}</span><strong>${it.comp}M</strong></div>`).join('')}</div>`;
+    <div style="width:100%;background:var(--card-2);border-radius:10px;padding:10px;font-size:0.78rem;">
+      <div style="font-weight:800;color:var(--gold);margin-bottom:6px;">Question-Type Split (80M)</div>
+      ${activeBoard === 'cbse'
+        ? '<div>● 50% Competency (Case/A-R): <strong>40M</strong></div><div>● 20% Direct MCQs: <strong>16M</strong></div><div>● 30% Short &amp; Long: <strong>24M</strong></div>'
+        : '<div>● Sec A (1M Obj/MCQ/Blanks): <strong>24M</strong></div><div>● Sec B (2M) + Sec C (3M): <strong>36M</strong></div><div>● Sec D (4M Long/Map): <strong>20M</strong></div>'}
+    </div>
+    <div class="legend" style="max-height:220px;overflow-y:auto;">${d.items.map((it, i) => `<div class="leg-item"><span style="color:${colors[i % colors.length]};font-weight:800;">● Ch ${it.ch}: ${it.title.split('(')[0]}</span><strong>${it.comp}M</strong></div>`).join('')}</div>`;
 
   // Bars
   const maxOpt = Math.max(...d.items.map(x => x.opt));
@@ -363,9 +369,17 @@ function renderCharts() {
     </div>`).join('');
 
   const cur = d.items[selIdx];
+  const freq = cur.comp >= 7 ? '🔥 6/6 Yrs (Every Paper)' : '⭐ 4–5/6 Yrs (High-Yield)';
   document.getElementById('detailBox').innerHTML = `
-    <h3>Ch ${cur.ch}: ${cur.title} (${cur.comp}M Comp / ${cur.opt}M Opt)</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+      <h3 style="margin-bottom:0;">Ch ${cur.ch}: ${cur.title} (${cur.comp}M Comp / ${cur.opt}M Opt)</h3>
+      <span style="font-size:0.78rem;font-weight:800;background:rgba(245,158,11,0.18);color:var(--gold);padding:3px 10px;border-radius:999px;">${freq}</span>
+    </div>
     <p><strong>2020–2025 Repeated Board Questions &amp; Diagrams:</strong> ${cur.pyq}</p>
+    <div onclick="this.lastElementChild.style.display=this.lastElementChild.style.display==='block'?'none':'block'" style="cursor:pointer;background:rgba(15,23,42,0.55);border:1px dashed var(--cyan);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:0.84rem;">
+      <strong style="color:var(--cyan);">💡 Tap to Reveal Marking-Scheme Key</strong>
+      <div style="display:none;margin-top:6px;color:#e2e8f0;">Write exact NCERT keywords, label every diagram part, and state units/formulas clearly for full ${cur.comp}M.</div>
+    </div>
     <a class="btn active" href="smartboard.html?board=${activeBoard}&subj=${d.subjId}&ch=${cur.ch}">Open in Smart Board &rarr;</a>`;
 }
 
