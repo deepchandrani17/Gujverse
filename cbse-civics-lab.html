@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBSE Class 10 Civics Lab · Political Parties — GujVerse</title>
+<meta name="theme-color" content="#0C241C" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Caveat:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0C241C;
+    --bg-2: #123328;
+    --cream: #FAF7F0;
+    --ink: #11241D;
+    --muted: #4A6359;
+    --orange: #F4772E;
+    --teal: #127A62;
+    --amber: #E8930C;
+    --crimson: #D7263D;
+    --border: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: radial-gradient(circle at 18% 12%, #153D30 0%, var(--bg) 60%);
+    color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Banner */
+  header {
+    background: rgba(9, 27, 21, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    z-index: 20;
+  }
+  .h-left, .h-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dc-badge {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--amber); color: #0C241C;
+    display: grid; place-items: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
+  }
+  .h-btn {
+    background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: #fff;
+    padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.8rem;
+    cursor: pointer; text-decoration: none;
+  }
+  .h-btn:hover { background: rgba(255,255,255,0.2); }
+  .h-btn.amber { background: var(--amber); color: #0C241C; border-color: var(--amber); }
+
+  /* Topic & Phase Bars */
+  .subbar {
+    background: rgba(12, 36, 28, 0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .topics, .phases { display: flex; gap: 6px; flex-wrap: wrap; }
+  .t-tab {
+    background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: #CBD5E1;
+    padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+  }
+  .t-tab.active { background: var(--teal); color: #fff; border-color: #34D399; }
+  .p-pill {
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #E2E8F0;
+    padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+  }
+  .p-pill.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+  /* Stage */
+  main { flex: 1; overflow-y: auto; padding: 18px; display: flex; justify-content: center; align-items: flex-start; }
+  .stage-grid {
+    max-width: 1120px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--cream); color: var(--ink); border-radius: 20px; padding: 22px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+  }
+  .card.dark { background: var(--bg-2); color: #F8FAFC; border: 1px solid var(--border); }
+  .kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--teal); margin-bottom: 6px; }
+  .card.dark .kicker { color: #FBBF24; }
+  h1, h2 { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.15; margin-bottom: 10px; }
+  .chalk { font-family: 'Caveat', cursive; font-size: 1.35rem; color: var(--orange); }
+  p.lead { font-size: 0.96rem; line-height: 1.6; color: var(--muted); margin-bottom: 14px; }
+  .card.dark p.lead { color: #CBD5E1; }
+
+  .sim-btn {
+    border: none; background: var(--teal); color: #fff; padding: 8px 14px;
+    border-radius: 10px; font-weight: 800; font-size: 0.85rem; cursor: pointer; margin: 3px;
+  }
+  .sim-btn.orange { background: var(--orange); }
+  .sim-btn.crimson { background: var(--crimson); }
+  .sim-btn.ghost { background: #E2E8F0; color: var(--ink); }
+
+  .meter { height: 12px; background: #CBD5E1; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+  .meter-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--orange), var(--crimson)); transition: width .25s; }
+
+  /* Teacher Cue Drawer */
+  aside.cue-drawer {
+    position: fixed; top: 0; right: -22rem; width: 21rem; height: 100%;
+    background: #091B15; border-left: 1px solid var(--border); padding: 20px;
+    z-index: 40; transition: right .25s ease; overflow-y: auto;
+  }
+  aside.cue-drawer.open { right: 0; }
+  .cue-block { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 0.88rem; line-height: 1.5; }
+  .cue-block strong { color: #FBBF24; display: block; margin-bottom: 4px; }
+
+  footer {
+    background: rgba(9, 27, 21, 0.92); border-top: 1px solid var(--border);
+    padding: 8px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 0.8rem; color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-left">
+    <div class="dc-badge">DC</div>
+    <div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1rem;">CBSE Class 10 · Civics Lab</div>
+      <div style="font-size:0.74rem;color:#94A3B8;">Chapter 4: Political Parties · GujVerse</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <button class="h-btn" id="timerBtn">⏱ 40:00</button>
+    <button class="h-btn" id="fsBtn">⛶ Full Screen</button>
+    <button class="h-btn amber" id="cueBtn">Teacher Cue (C)</button>
+    <a class="h-btn" href="blueprint.html?board=cbse&subj=cbse-ss-087">&larr; Blueprints</a>
+  </div>
+</header>
+
+<div class="subbar">
+  <div class="topics" id="topicTabs"></div>
+  <div class="phases" id="phasePills"></div>
+</div>
+
+<main id="stage"></main>
+
+<aside class="cue-drawer" id="cueDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <strong style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;">Teacher Cue Panel</strong>
+    <button class="h-btn" onclick="toggleCue(false)">✕</button>
+  </div>
+  <div id="cueContent"></div>
+  <div style="font-size:0.75rem;color:#64748B;margin-top:12px;">Press <strong>C</strong> to toggle · GujVerse CBSE Civics</div>
+</aside>
+
+<footer>
+  <div style="display:flex;gap:8px;">
+    <button class="h-btn" id="prevBtn">&larr; Prev</button>
+    <button class="h-btn" id="nextBtn">Next &rarr;</button>
+  </div>
+  <div>← → move · 1–5 jump phases · Shift+1/2/3 switch topic · C teacher cue</div>
+</footer>
+
+<script>
+const TOPICS = [
+  {
+    id: 'T1', name: 'T1 · Why Parties? How Many?',
+    phases: [
+      { name: '1. Hook', title: 'The Canteen Crisis', kicker: 'Need for Political Parties',
+        body: 'Imagine 50 students cooking breakfast individually with ₹5,000 and no menu. Democracy without political parties is the exact same chaos.',
+        sim: 'kitchen', cue: { action: 'Click +10 Rush in twice to show chaos.', say: 'Who will coordinate 543 independent MPs without a party?', board: 'No Parties = 543 Independent Promises' } },
+      { name: '2. Connect', title: 'Why Do We Need Parties?', kicker: 'Anatomy & Functions',
+        body: 'A political party has 3 components: The Leaders, The Active Members, and The Followers. They contest elections, form governments, and shape public opinion.',
+        sim: 'anatomy', cue: { action: 'Toggle the 3 components.', say: 'Even the Opposition plays a vital democratic role.', board: 'Leaders · Active Members · Followers' } },
+      { name: '3. Activity', title: '2024 Lok Sabha Coalition Builder', kicker: 'Party Systems',
+        body: 'India has a Multi-Party System. When no single party hits 272/543, parties form a Coalition (Alliance) to cross the majority mark.',
+        sim: 'coalition', cue: { action: 'Add NDA allies step-by-step.', say: 'Watch how 240 + allies crosses 272.', board: 'Majority Mark = 272 / 543' } },
+      { name: '4. Wow', title: 'The 2,800-Party Mystery', kicker: 'India’s Diversity',
+        body: 'Over 2,800 parties are registered with the Election Commission, but only 6 are National Parties (BJP, INC, BSP, CPI(M), NPP, AAP).',
+        sim: 'national', cue: { action: 'Highlight AAP promotion & 2023 EC review.', say: 'No single party can represent 22 languages and diverse terrains alone.', board: '6 National Parties (2023–26)' } },
+      { name: '5. Assess', title: 'Launch Your Own Party!', kicker: 'Rapid Fire + Builder',
+        body: 'Design a party name, pick an election symbol, and write a 1-line manifesto promise.',
+        sim: 'builder', cue: { action: 'Ask 2 students to pitch their party.', say: 'What makes a party’s manifesto credible?', board: 'Name + Symbol + Manifesto' } }
+    ]
+  },
+  {
+    id: 'T2', name: 'T2 · National vs State Parties',
+    phases: [
+      { name: '1. Hook', title: 'ID Card vs VIP Master Pass', kicker: 'Recognition',
+        body: 'A State Party has recognition in 1 state; a National Party holds a reserved symbol across all of India.',
+        sim: 'pass', cue: { action: 'Compare Standard ID vs VIP Pass.', say: 'Why does a reserved symbol matter for voters?', board: 'State = 1 State · National = Pan-India' } },
+      { name: '2. Connect', title: 'The EC Pass Calculator', kicker: 'Official Criteria',
+        body: 'Use the sliders to test whether a party qualifies as a State Party (6% votes + 2 Assembly seats) or National Party (6% in 4+ states + 4 Lok Sabha seats).',
+        sim: 'ec', cue: { action: 'Slide Vote Share to 6% and States to 4.', say: 'Both vote percentage AND seats are required!', board: '6% × 4 States + 4 LS Seats' } },
+      { name: '3. Activity', title: 'Election Feed Classifier', kicker: 'Quick Check',
+        body: 'Classify the party based on its Election Commission report card.',
+        sim: 'classify', cue: { action: 'Let the class vote before clicking.', say: 'Check both LS and Assembly conditions.', board: 'Unrecognized / State / National' } },
+      { name: '4. Wow', title: 'Regional Power & 272', kicker: 'Coalition Era',
+        body: 'Since 1996, regional (State) parties have been kingmakers in national coalitions.',
+        sim: 'blocs', cue: { action: 'Add regional blocs to reach 272.', say: 'Federalism grows stronger when regional voices matter.', board: '196 + Regional Blocs = 272+' } },
+      { name: '5. Assess', title: 'State vs National Rapid Quiz', kicker: 'Board Check',
+        body: 'Test your recall of National vs State party examples (DMK, TMC, BJD, AAP, NPP).',
+        sim: 'quiz2', cue: { action: '1 finger = State, 2 fingers = National.', say: 'AAP became a National Party in 2023.', board: '1 = State · 2 = National' } }
+    ]
+  },
+  {
+    id: 'T3', name: 'T3 · Challenges & Reforms',
+    phases: [
+      { name: '1. Hook', title: 'The Rigged Classroom', kicker: '4 Challenges',
+        body: 'When grades depend on contacts & cash instead of merit, trust collapses—just like in undemocratic parties.',
+        sim: 'rigged', cue: { action: 'Toggle Fair vs Rigged policy.', say: 'Notice how fast outrage hits 100%.', board: 'Fairness = Trust' } },
+      { name: '2. Connect', title: 'Diagnose the 4 Faults', kicker: 'Core Challenges',
+        body: '1. Lack of Internal Democracy · 2. Dynastic Succession · 3. Money & Muscle Power · 4. No Meaningful Choice.',
+        sim: 'faults', cue: { action: 'Click each warning light.', say: 'This is a guaranteed 5-mark CBSE Long Answer!', board: '4 Challenges = 5M Board Lock' } },
+      { name: '3. Activity', title: 'Reforms & Law Studio', kicker: 'Existing Laws',
+        body: 'Anti-Defection Law (52nd Amendment), Supreme Court Mandatory Affidavit (assets & criminal cases), and EC Organisational Elections.',
+        sim: 'reforms', cue: { action: 'Review Anti-Defection & Affidavit.', say: 'Affidavits increased transparency, though loopholes remain.', board: 'Anti-Defection + Affidavit + EC' } },
+      { name: '4. Wow', title: 'People Power', kicker: 'Active Citizenship',
+        body: 'Parties reform when citizens apply pressure via petitions, media, agitations, or by joining politics themselves.',
+        sim: 'pressure', cue: { action: 'Stack all 4 pressure blocks.', say: 'Democracy is not a spectator sport.', board: 'Petitions + Media + Agitations + Join' } },
+      { name: '5. Assess', title: '100-Word Letter to the EC', kicker: 'Homework & Rubric',
+        body: 'Draft one concrete reform rule for political parties in under 100 words.',
+        sim: 'letter', cue: { action: 'Check word counter live.', say: 'Keep it to ONE clear, enforceable rule.', board: 'Max 100 Words · 1 Clear Rule' } }
+    ]
+  }
+];
+
+let tIdx = 0, pIdx = 0, kitchenCount = 0, seats = 240, blocSeats = 196, rigged = false, timerSec = 2400, timerInt = null;
+
+function render() {
+  const t = TOPICS[tIdx], p = t.phases[pIdx];
+  document.getElementById('topicTabs').innerHTML = TOPICS.map((tp, i) =>
+    `<button class="t-tab ${i===tIdx?'active':''}" onclick="tIdx=${i};pIdx=0;render();">${tp.name}</button>`
+  ).join('');
+  document.getElementById('phasePills').innerHTML = t.phases.map((ph, i) =>
+    `<button class="p-pill ${i===pIdx?'active':''}" onclick="pIdx=${i};render();">${ph.name}</button>`
+  ).join('');
+
+  document.getElementById('cueContent').innerHTML = `
+    <div class="cue-block"><strong>Teacher Action</strong>${p.cue.action}</div>
+    <div class="cue-block"><strong>Say to the Class</strong>"${p.cue.say}"</div>
+    <div class="cue-block"><strong>On the Board</strong><span class="chalk">${p.cue.board}</span></div>`;
+
+  let simHtml = '';
+  if (p.sim === 'kitchen') {
+    const chaos = Math.min(100, kitchenCount * 2);
+    simHtml = `<div class="kicker">Interactive Simulator</div><h2>The 10:30 AM Kitchen</h2>
+      <p class="lead">Students in kitchen: <strong>${kitchenCount} / 50</strong> · Chaos Meter: <strong>${chaos}%</strong></p>
+      <div class="meter"><div class="meter-fill" style="width:${chaos}%"></div></div>
+      <button class="sim-btn" onclick="kitchenCount=Math.min(50,kitchenCount+1);render();">+1 Student</button>
+      <button class="sim-btn orange" onclick="kitchenCount=Math.min(50,kitchenCount+10);render();">+10 Rush in</button>
+      <button class="sim-btn ghost" onclick="kitchenCount=0;render();">Clear</button>`;
+  } else if (p.sim === 'coalition') {
+    simHtml = `<div class="kicker">2024 Lok Sabha Simulator</div><h2>Coalition Builder (${seats} / 543)</h2>
+      <p class="lead">Majority Mark: <strong>272 seats</strong> (${seats>=272?'✅ Majority Reached!':'Need '+(272-seats)+' more'})</p>
+      <div class="meter"><div class="meter-fill" style="width:${(seats/543)*100}%"></div></div>
+      <button class="sim-btn" onclick="seats=Math.min(543,seats+16);render();">+16 TDP</button>
+      <button class="sim-btn orange" onclick="seats=Math.min(543,seats+12);render();">+12 JD(U)</button>
+      <button class="sim-btn ghost" onclick="seats=240;render();">Reset (240)</button>`;
+  } else if (p.sim === 'ec') {
+    simHtml = `<div class="kicker">Election Commission Simulator</div><h2>Pass Calculator</h2>
+      <label style="font-size:.85rem;font-weight:700;">Vote Share (%): <input id="vShare" type="range" min="0" max="12" value="6" oninput="calcEC()"></label><br/><br/>
+      <label style="font-size:.85rem;font-weight:700;">States with 6%+: <input id="sCount" type="range" min="1" max="6" value="4" oninput="calcEC()"></label><br/><br/>
+      <label style="font-size:.85rem;font-weight:700;">Lok Sabha Seats: <input id="lsSeats" type="range" min="0" max="10" value="4" oninput="calcEC()"></label>
+      <div id="ecRes" style="margin-top:12px;font-weight:800;color:var(--teal);">✅ Qualifies as National Party!</div>`;
+  } else if (p.sim === 'rigged') {
+    simHtml = `<div class="kicker">Policy Simulator</div><h2>Classroom Outrage Meter</h2>
+      <div class="meter"><div class="meter-fill" style="width:${rigged?100:10}%"></div></div>
+      <p class="lead">Current Mode: <strong>${rigged?'Rigged (Contacts + Cash) — 100% Outrage!':'Fair (Merit-Based) — 10%'}</strong></p>
+      <button class="sim-btn" onclick="rigged=false;render();">Fair Policy</button>
+      <button class="sim-btn crimson" onclick="rigged=true;render();">Rigged Policy</button>`;
+  } else if (p.sim === 'letter') {
+    simHtml = `<div class="kicker">Strict 100-Word Editor</div><h2>Letter to the Election Commission</h2>
+      <textarea id="ecLet" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid #CBD5E1;font-family:inherit;" oninput="document.getElementById('wc').textContent=100-(this.value.trim()?this.value.trim().split(/\\s+/).length:0)+' words left'" placeholder="Dear Chief Election Commissioner, I propose one clear rule..."></textarea>
+      <div id="wc" style="font-weight:800;color:var(--teal);margin-top:6px;">100 words left</div>`;
+  } else {
+    simHtml = `<div class="kicker">Board Exam Focus</div><h2>Key CBSE Takeaway</h2>
+      <p class="lead"><strong>On the Board:</strong> <span class="chalk" style="font-size:1.5rem;">${p.cue.board}</span></p>
+      <p class="lead">Use <strong>${p.title}</strong> keywords in 3-mark and 5-mark CBSE answers.</p>`;
+  }
+
+  document.getElementById('stage').innerHTML = `
+    <div class="stage-grid">
+      <section class="card">
+        <div class="kicker">${t.name} · ${p.name}</div>
+        <h1>${p.title}</h1>
+        <p class="lead">${p.body}</p>
+        <div style="background:#EEF2FF;padding:12px;border-radius:12px;font-size:.88rem;color:#312E81;">
+          <strong>💡 Classroom Prompt:</strong> "${p.cue.say}"
+        </div>
+      </section>
+      <section class="card">${simHtml}</section>
+    </div>`;
+}
+
+function calcEC() {
+  const v = +document.getElementById('vShare').value, s = +document.getElementById('sCount').value, ls = +document.getElementById('lsSeats').value;
+  document.getElementById('ecRes').textContent = (v >= 6 && s >= 4 && ls >= 4) ? '✅ Qualifies as National Party!' : (v >= 6 ? '🟡 Qualifies as State Party' : '❌ Unrecognized Party');
+}
+function toggleCue(open) { document.getElementById('cueDrawer').classList.toggle('open', open); }
+document.getElementById('cueBtn').onclick = () => document.getElementById('cueDrawer').classList.toggle('open');
+document.getElementById('prevBtn').onclick = () => { if (pIdx > 0) pIdx--; else if (tIdx > 0) { tIdx--; pIdx = 4; } render(); };
+document.getElementById('nextBtn').onclick = () => { if (pIdx < 4) pIdx++; else if (tIdx < 2) { tIdx++; pIdx = 0; } render(); };
+document.getElementById('fsBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+document.getElementById('timerBtn').onclick = () => {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; return; }
+  timerInt = setInterval(() => {
+    if (timerSec > 0) { timerSec--; const m = String(Math.floor(timerSec/60)).padStart(2,'0'), s = String(timerSec%60).padStart(2,'0'); document.getElementById('timerBtn').textContent = `⏱ ${m}:${s}`; }
+  }, 1000);
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+  if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+  if (e.key.toLowerCase() === 'c') document.getElementById('cueDrawer').classList.toggle('open');
+  if (['1','2','3','4','5'].includes(e.key) && !e.shiftKey) { pIdx = Number(e.key) - 1; render(); }
+});
+render();
+</script>
+</body>
+</html>
