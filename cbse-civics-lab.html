@@ -164,7 +164,43 @@
 <script>
 const CHAPTERS = [
   {
-    ch: 1, name: 'Ch 1: Power-Sharing',
+    ch: 101, name: 'History · Nationalism in Europe & India',
+    topics: [
+      { id: 'T1', name: 'T1 · Europe & India (1848–1931)', phases: [
+        { name: '1. Hook', title: 'Sorrieu’s Dream & 1848', kicker: 'History', body: 'Frederic Sorrieu’s 1848 print imagined nations marching past the Statue of Liberty. Contrast 1804 Napoleonic Code with 1815 Treaty of Vienna.', sim: 'default', cue: { action: 'Contrast 1804 vs 1815.', say: '1848 was the year of liberal-nationalist revolutions.', board: '1804 Code · 1815 Vienna · 1848' } },
+        { name: '2. Connect', title: 'Unification: Germany & Italy', kicker: 'History', body: 'Otto von Bismarck led Prussia’s "Blood & Iron" wars (1871); Cavour, Garibaldi & Mazzini unified Italy (1861).', sim: 'default', cue: { action: 'Compare Bismarck vs Cavour.', say: 'Both used diplomacy + military.', board: 'Germany (Bismarck 1871) · Italy (Cavour/Garibaldi)' } },
+        { name: '3. Activity', title: 'Non-Cooperation & Dandi March', kicker: 'India 1919–1931', body: 'Rowlatt Satyagraha (1919), Non-Cooperation (1920), and Salt Satyagraha / Civil Disobedience (1930) united diverse groups.', sim: 'default', cue: { action: 'Trace 1919 → 1930.', say: 'Salt was a powerful symbol uniting rich and poor.', board: '1920 NCM → 1930 Dandi March' } },
+        { name: '4. Wow', title: 'Print Culture & Nationalism', kicker: 'Gutenberg to India', body: 'Print spread ideas rapidly—from Martin Luther’s 95 Theses to Kesari and Vernacular Press Act (1878) in India.', sim: 'default', cue: { action: 'Link print to mass mobilisation.', say: 'Print turned local debates into national movements.', board: 'Gutenberg → Vernacular Press (1878)' } },
+        { name: '5. Assess', title: 'History Map & 5M Lock', kicker: 'Board Check', body: 'Practice Map: Champaran, Kheda, Ahmedabad, Amritsar, Chauri Chaura, Dandi.', sim: 'default', cue: { action: 'Quiz 3 map locations.', say: '2M History Map is guaranteed!', board: '2M Map: Champaran, Dandi, Amritsar' } }
+      ]}
+    ]
+  },
+  {
+    ch: 102, name: 'Geography · Resources, Agri & Industries',
+    topics: [
+      { id: 'T1', name: 'T1 · Soils, Crops & Lifelines', phases: [
+        { name: '1. Hook', title: 'Why Soil & Water Matter', kicker: 'Geography', body: 'Alluvial, Black (Regur), Red, Laterite, Arid, and Forest soils—each supports specific crops and needs conservation.', sim: 'default', cue: { action: 'Ask: Which soil is best for cotton?', say: 'Black / Regur soil!', board: 'Black Soil = Cotton' } },
+        { name: '2. Connect', title: 'Kharif, Rabi & Zaid', kicker: 'Agriculture', body: 'Kharif (monsoon: Rice, Cotton), Rabi (winter: Wheat, Mustard), Zaid (summer: Watermelon, Cucumber).', sim: 'default', cue: { action: 'Compare Kharif vs Rabi.', say: 'Sowing & harvesting months are tested in MCQs.', board: 'Kharif (Rice) · Rabi (Wheat) · Zaid' } },
+        { name: '3. Activity', title: 'Manufacturing & NTPC Model', kicker: 'Industries', body: 'Agglomeration economies cluster industries near raw materials, power, and ports. NTPC uses ash-pond recycling & green belts.', sim: 'default', cue: { action: 'Highlight NTPC sustainable steps.', say: '3M/5M CBSE favourite!', board: 'Agglomeration · NTPC Green Belt' } },
+        { name: '4. Wow', title: 'Lifelines: Ports & Highways', kicker: 'Map Work', body: 'Major Ports: Kandla, Mumbai, Kochi, Chennai, Visakhapatnam, Paradip, Haldia. Golden Quadrilateral links 4 metros.', sim: 'default', cue: { action: 'Locate 3 ports.', say: '3M Geography Map is guaranteed!', board: '3M Map: Dams, Steel Plants, Ports' } },
+        { name: '5. Assess', title: 'Geography Board Check', kicker: 'PYQ Lock', body: 'Practice: "Explain institutional and technological reforms in Indian agriculture."', sim: 'default', cue: { action: 'Check MSP, KCC, crop insurance.', say: 'Write 5 clear bullet points.', board: '5M: MSP + KCC + Green Revolution' } }
+      ]}
+    ]
+  },
+  {
+    ch: 103, name: 'Economics · Development, Money & Trade',
+    topics: [
+      { id: 'T1', name: 'T1 · HDI, SHGs & Globalisation', phases: [
+        { name: '1. Hook', title: 'Income vs Quality of Life', kicker: 'Development', body: 'Per Capita Income alone is not enough—HDI measures Income + Health (Life Expectancy) + Education (Literacy).', sim: 'default', cue: { action: 'Compare Kerala vs Haryana.', say: 'Public facilities matter!', board: 'HDI = Income + Health + Education' } },
+        { name: '2. Connect', title: 'Primary, Secondary & Tertiary', kicker: '3 Sectors', body: 'Tertiary (Services) is now the largest contributor to India’s GDP, while Primary still employs the largest share of workers.', sim: 'default', cue: { action: 'Highlight disguised unemployment.', say: 'MGNREGA 2005 guarantees 100 days of work.', board: 'GDP: Tertiary · Jobs: Primary' } },
+        { name: '3. Activity', title: 'Formal vs Informal Credit', kicker: 'Money & Credit', body: 'RBI supervises Formal Credit (Banks/Cooperatives); Self-Help Groups (SHGs) help rural women escape moneylender debt traps.', sim: 'default', cue: { action: 'Explain collateral & SHGs.', say: 'SHGs pool savings and give collateral-free loans.', board: 'RBI (Formal) · SHGs (No Collateral)' } },
+        { name: '4. Wow', title: 'MNCs, WTO & Globalisation', kicker: 'Global Economy', body: 'MNCs spread production across countries for cheap labour & markets; WTO promotes free trade.', sim: 'default', cue: { action: 'Give 2 MNC examples.', say: 'Fair globalisation protects small producers.', board: 'MNCs + WTO = Globalisation' } },
+        { name: '5. Assess', title: 'Economics Board Check', kicker: 'PYQ Lock', body: 'Practice: "Why is cheap and affordable credit crucial for the country’s development?"', sim: 'default', cue: { action: 'Check 3–5 points.', say: 'Higher income, no debt trap, more investment.', board: '5M: Formal Credit & SHGs' } }
+      ]}
+    ]
+  },
+  {
+    ch: 1, name: 'Civics · Ch 1: Power-Sharing',
     topics: [
       { id: 'T1', name: 'T1 · Belgium vs Sri Lanka', phases: [
         { name: '1. Hook', title: 'The Classroom Seat Split', kicker: 'Why Share Power?', body: 'When a majority ignores a minority, conflict erupts. Compare Belgium’s accommodation (59% Dutch, 40% French) with Sri Lanka’s Majoritarianism (1956 Sinhala Only Act).', sim: 'default', cue: { action: 'Compare Belgium vs Sri Lanka.', say: 'Why did Belgium stay united while Sri Lanka faced civil war?', board: 'Accommodation vs Majoritarianism' } },
