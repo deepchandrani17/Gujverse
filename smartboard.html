@@ -116,9 +116,14 @@
   .cta.primary { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff; box-shadow: 0 10px 20px -8px rgba(109,40,217,.6); }
   .cta.ghost { background: #f5f3ff; color: #4c1d95; border: 1.5px solid #c4b5fd; }
 
-  .lab-box { background: linear-gradient(160deg, #ede9fe, #fef3c7); border-radius: 1.4rem; padding: 1.2rem; text-align: center; border: 1.5px solid #ddd6fe; }
+  .lab-box { background: linear-gradient(160deg, #ede9fe, #fef3c7); border-radius: 1.4rem; padding: 1.2rem; text-align: center; border: 1.5px solid #ddd6fe; overflow: hidden; }
   .float-y { animation: floatY 3.2s ease-in-out infinite; }
   @keyframes floatY { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
+  .spin-slow { transform-origin: center; animation: spinSlow 9s linear infinite; }
+  .spin-rev { transform-origin: center; animation: spinSlow 7s linear infinite reverse; }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .smoke-puff { animation: smokeUp 3.4s ease-out infinite; }
+  @keyframes smokeUp { 0% { opacity: 0.85; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-28px) scale(1.45); } }
   .conveyor { margin-top: 0.8rem; background: #1e1b4b; color: #fff; border-radius: 999px; padding: 0.45rem 0; overflow: hidden; white-space: nowrap; }
   .marquee { display: inline-block; animation: marquee 14s linear infinite; font-size: 1.25rem; }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -320,13 +325,31 @@ function render() {
         </div>
         <div class="lab-box">
           <div class="float-y">
-            <svg width="200" height="150" viewBox="0 0 200 150" fill="none">
-              <rect x="20" y="18" width="160" height="114" rx="20" fill="#fff" stroke="#c4b5fd" stroke-width="3"/>
-              <path d="M50 55 H150 M50 80 H130 M50 105 H110" stroke="#4338ca" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="145" cy="100" r="18" fill="#f59e0b"/>
+            <svg width="240" height="165" viewBox="0 0 240 165" fill="none">
+              <circle cx="195" cy="36" r="22" fill="#fbbf24" opacity="0.9"/>
+              <g class="spin-slow" style="transform-box:fill-box;transform-origin:center;">
+                <circle cx="168" cy="72" r="22" fill="#a78bfa" stroke="#6d28d9" stroke-width="3" stroke-dasharray="7 5"/>
+                <circle cx="168" cy="72" r="7" fill="#fff"/>
+              </g>
+              <g class="spin-rev" style="transform-box:fill-box;transform-origin:center;">
+                <circle cx="132" cy="86" r="14" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <circle cx="132" cy="86" r="4.5" fill="#fff"/>
+              </g>
+              <circle class="smoke-puff" cx="62" cy="36" r="7" fill="#cbd5e1"/>
+              <circle class="smoke-puff" style="animation-delay:1.1s" cx="72" cy="24" r="9" fill="#e2e8f0"/>
+              <rect x="52" y="48" width="14" height="44" rx="3" fill="#312e81"/>
+              <rect x="82" y="60" width="12" height="32" rx="3" fill="#4338ca"/>
+              <path d="M36 92 L78 72 L78 92 L120 72 L120 92 L162 72 L162 142 L36 142 Z" fill="#312e81"/>
+              <rect x="52" y="106" width="16" height="14" rx="2" fill="#fde68a"/>
+              <rect x="82" y="106" width="16" height="14" rx="2" fill="#fde68a"/>
+              <rect x="114" y="106" width="16" height="14" rx="2" fill="#fde68a"/>
+              <line x1="162" y1="62" x2="162" y2="90" stroke="#1e1b4b" stroke-width="2.5"/>
+              <rect x="163" y="62" width="18" height="4" fill="#f97316"/>
+              <rect x="163" y="66" width="18" height="4" fill="#fff"/>
+              <rect x="163" y="70" width="18" height="4" fill="#16a34a"/>
             </svg>
           </div>
-          <div class="conveyor"><span class="marquee">📘 &nbsp; 💡 &nbsp; ⚗️ &nbsp; 📐 &nbsp; 🌍 &nbsp; 🏆 &nbsp; 📘 &nbsp; 💡 &nbsp; ⚗️ &nbsp; 📐 &nbsp; 🌍 &nbsp; 🏆 &nbsp;</span></div>
+          <div class="conveyor"><span class="marquee">⚙️ &nbsp; 📘 &nbsp; 💡 &nbsp; ⚗️ &nbsp; 📐 &nbsp; 🌍 &nbsp; 🏆 &nbsp; ⚙️ &nbsp; 📘 &nbsp; 💡 &nbsp; ⚗️ &nbsp; 📐 &nbsp; 🌍 &nbsp; 🏆 &nbsp;</span></div>
         </div>
       </div>`;
   } else if (s.type === 'concept') {
